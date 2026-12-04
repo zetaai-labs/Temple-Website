@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/:path*",
-      "destination": "https://mandira-9.onrender.com"
+      "destination": "https://mandira-9.onrender.com/:path*"
     }
   ]
 }
