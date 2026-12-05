@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0806">
+  <meta name="description" content="Baba Dhabaleswara Mandira, Gurujanga, Khordha, Odisha: a historic shrine of Lord Shiva with a rare Patala Phita Shivalinga. Daily rituals, festivals, the legend of the White Lord, and visitor help.">
+  <meta property="og:title" content="Baba Dhabaleswara Mandira · Gurujanga, Khordha">
+  <meta property="og:description" content="A historic shrine of Lord Shiva in Gurujanga, Khordha, Odisha.">
+  <meta property="og:image" content="images/temple-exterior.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/logo-96.png">
+  <link rel="apple-touch-icon" href="images/logo-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Structured data: helps search engines and maps show the temple correctly -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HinduTemple",
+      "name": "Baba Dhabaleswara Mandira",
+      "alternateName": "Dhabaleswar Mandir, Gurujanga",
+      "description": "A historic shrine of Lord Shiva in Gurujanga, Khordha, Odisha, home to a rare Patala Phita Shivalinga.",
+      "image": "images/temple-exterior.jpg",
+      "telephone": "+91-9337287145",
+      "address": { "@type": "PostalAddress", "addressLocality": "Gurujanga, Khordha", "addressRegion": "Odisha", "addressCountry": "IN" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 20.196109, "longitude": 85.620378 },
+      "hasMap": "https://www.google.com/maps?cid=9658815215708587864",
+      "sameAs": ["https://www.dhabaleswarmandira.com/", "https://www.youtube.com/@BabaDhabaleswaraTemple", "https://x.com/Dhabaleswara_in"]
+    }
+  </script>
+
+  <title>Baba Dhabaleswara Mandira | Gurujanga, Khordha, Odisha</title>
+
+  <!-- Apply the saved theme before first paint (prevents a light/dark flash) -->
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem("dhabaleswara-theme");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        // accessibility preferences (text size, contrast, motion, link underline)
+        var a = JSON.parse(localStorage.getItem("dhabaleswara-a11y") || "{}");
+        if (a.size) d.setAttribute("data-text-size", a.size);
+        if (a.contrast) d.setAttribute("data-contrast", "high");
+        if (a.motion) d.setAttribute("data-motion", "reduce");
+        if (a.links) d.setAttribute("data-links", "underline");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/temple-exterior.jpg" fetchpriority="high">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <script src="data.js" defer></script>
+  <script src="site-api.js" defer></script>
+  <script src="script.js" defer></script>
+  <script type="module" src="hero3d.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" /></svg>
+      <img class="preloader-logo" src="images/logo-192.png" alt="" width="84" height="84">
+    </div>
+    <p class="preloader-text">Har Har Mahadev</p>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Baba Dhabaleswara Mandira home">
+        <img src="images/logo-96.png" alt="" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <strong>Baba Dhabaleswara Mandira</strong>
+          <span>Gurujanga · Khordha · Odisha</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">Temple</a>
+        <a href="#rituals" class="nav-link">Rituals</a>
+        <a href="#festivals" class="nav-link">Festivals</a>
+        <a href="#media" class="nav-link">Gallery</a>
+        <a href="#visit" class="nav-link">Visit</a>
+        <a href="#help" class="nav-link">Help</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to light theme">
+          <iconify-icon id="themeIcon" icon="lucide:sun"></iconify-icon>
+        </button>
+        <a href="#rituals" class="header-cta magnetic">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="headerStatus">Plan Your Visit</span>
+        </a>
+        <button id="menuToggle" class="icon-button menu-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#home" style="--i:0">Home</a>
+    <a href="#about" style="--i:1">Our Temple</a>
+    <a href="#legend" style="--i:2">The Legend</a>
+    <a href="#rituals" style="--i:3">Daily Rituals</a>
+    <a href="#shivaratri" style="--i:4">Maha Shivaratri</a>
+    <a href="#festivals" style="--i:5">Festivals</a>
+    <a href="#media" style="--i:6">Gallery</a>
+    <a href="#visit" style="--i:7">Visit &amp; Directions</a>
+    <a href="#nearby" style="--i:8">Nearby Places</a>
+    <a href="#help" style="--i:9">Help &amp; Support</a>
+    <a href="#seva" style="--i:10">Request a Seva</a>
+    <a href="#connect" style="--i:11">Contact &amp; Emergency</a>
+    <p class="mobile-nav-mantra" lang="sa">ॐ नमः शिवाय</p>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ HERO: the real temple, recognisable at first sight ============ -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-slides" id="heroSlides" aria-hidden="true">
+        <div class="hero-slide is-active" style="--img:url('images/temple-exterior.jpg')" data-caption="Welcome to Dhabaleswara Mandir" data-sub="Experience the joy of devotion"></div>
+        <div class="hero-slide" style="--img:url('images/shiva-parvati.jpg')" data-caption="Divine Serenity" data-sub="Connect with the divine in peace"></div>
+        <div class="hero-slide" style="--img:url('images/shivalinga-offerings.jpg')" data-caption="Chant. Dance. Feast. Serve." data-sub="A sacred place for prayer and peace"></div>
+        <div class="hero-slide" style="--img:url('images/festival-palanquin.jpg')" data-caption="Celebrate Every Festival" data-sub="Join the temple community in devotion"></div>
+      </div>
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-rays" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="eyebrow-line"></span> Gurujanga · Khordha · Odisha</span>
+
+          <h1 id="heroTitle" class="hero-title">
+            <span class="line"><span class="word">Baba</span></span>
+            <span class="line"><span class="word gold-text">Dhabaleswara</span></span>
+            <span class="line"><span class="word">Mandira</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            <span id="heroCaption">Welcome to Dhabaleswara Mandir</span> ·
+            <span id="heroSub">Experience the joy of devotion</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#about" class="button button-gold magnetic">
+              Discover the Temple <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+            </a>
+            <a href="#rituals" class="button button-glass magnetic">
+              <iconify-icon icon="lucide:clock"></iconify-icon> Today's Rituals
+            </a>
+          </div>
+
+          <div class="live-status" id="liveStatus" role="status" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="live-status-text">
+              <strong id="liveStatusTitle">Checking temple timings…</strong>
+              <small id="liveStatusSub">Indian Standard Time</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-dots" role="tablist" aria-label="Hero photographs">
+          <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Temple exterior"><span></span></button>
+          <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Shiva and Parvati"><span></span></button>
+          <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Shivalinga offerings"><span></span></button>
+          <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Festival palanquin"><span></span></button>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to explore">
+        <span class="mouse"><span></span></span><span>Scroll</span>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ॐ नमः शिवाय</span><i>✦</i><span>Har Har Mahadev</span><i>✦</i><span>Bāra Māsare Tera Parba</span><i>✦</i><span>Jai Baba Dhabaleswar</span><i>✦</i>
+        <span>ॐ नमः शिवाय</span><i>✦</i><span>Har Har Mahadev</span><i>✦</i><span>Bāra Māsare Tera Parba</span><i>✦</i><span>Jai Baba Dhabaleswar</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ PILLARS ============ -->
+    <section class="pillars" aria-label="Temple highlights">
+      <div class="container pillars-grid">
+        <article class="pillar tilt spotlight" data-reveal>
+          <span class="pillar-icon"><iconify-icon icon="lucide:landmark"></iconify-icon></span>
+          <h3>Two Centuries of Devotion</h3>
+          <p>A historic shrine and cultural anchor of Gurujanga.</p>
+        </article>
+        <article class="pillar tilt spotlight" data-reveal>
+          <span class="pillar-icon"><iconify-icon icon="lucide:sparkles"></iconify-icon></span>
+          <h3>Patala Phita Shivalinga</h3>
+          <p>A rare, partially submerged form of Lord Shiva.</p>
+        </article>
+        <article class="pillar tilt spotlight" data-reveal>
+          <span class="pillar-icon"><iconify-icon icon="lucide:flame"></iconify-icon></span>
+          <h3>Eight Daily Rituals</h3>
+          <p>From Mangala Alati before dawn to Shayan Aarti.</p>
+        </article>
+        <article class="pillar tilt spotlight" data-reveal>
+          <span class="pillar-icon"><iconify-icon icon="lucide:calendar-days"></iconify-icon></span>
+          <h3>Thirteen Festivals</h3>
+          <p>Bāra Māsare Tera Parba, celebrated through the year.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-visual" data-reveal>
+          <figure class="photo photo-main parallax" data-depth="0.06">
+            <img src="images/lord-dhabaleswar.jpg" alt="Lord Dhabaleswara adorned with garlands" loading="lazy" decoding="async">
+          </figure>
+          <figure class="photo photo-float parallax" data-depth="-0.1">
+            <img src="images/shivalinga-offerings.jpg" alt="Shivalinga with flower offerings" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#badgeCircle">BABA DHABALESWARA · GURUJANGA · KHORDHA ·</textPath></text>
+            </svg>
+            <span lang="sa">ॐ</span>
+          </div>
+        </div>
+
+        <div class="about-content" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> Our Sacred Heritage</span>
+          <h2 class="section-title" id="aboutTitle">A cherished <em>spiritual landmark</em></h2>
+          <p class="section-description">
+            Tucked away in the heart of Gurujanga, Khordha, the historic Baba Dhabaleswara Mandir is a vital
+            spiritual landmark and a cultural anchor for the whole region. Dedicated entirely to Lord Shiva,
+            the shrine has cultivated a rich legacy of devotion spanning over two centuries.
+          </p>
+          <p class="section-description">
+            The temple is especially revered for its rare presiding deity, a <strong>Patala Phita Shivalinga</strong>:
+            a partially submerged, "underworld" form that symbolises the deep cosmic roots of Lord Shiva. Generations of
+            devotees travel from across the district to pray, perform rituals and seek his blessings.
+          </p>
+          <p class="section-description">
+            During Maha Shivaratri, Kartika Purnima and the locally celebrated Bada Osha, the grounds come alive with
+            oil lamps, decorations and the rhythmic chanting of Vedic hymns.
+          </p>
+
+          <dl class="facts">
+            <div><dt><iconify-icon icon="lucide:map-pin"></iconify-icon> Location</dt><dd>Gurujanga, Khordha, Odisha, India</dd></div>
+            <div><dt><iconify-icon icon="lucide:sparkles"></iconify-icon> Primary Deity</dt><dd>Lord Shiva, Baba Dhabaleswara</dd></div>
+            <div><dt><iconify-icon icon="lucide:star"></iconify-icon> Significance</dt><dd>Local pilgrimage site for Maha Shivaratri and Bada Osha</dd></div>
+          </dl>
+
+          <dl class="stats">
+            <div class="stat"><dt><span data-count="200">200</span>+</dt><dd>Years of devotion</dd></div>
+            <div class="stat"><dt><span data-count="8">8</span></dt><dd>Daily rituals</dd></div>
+            <div class="stat"><dt><span data-count="13">13</span></dt><dd>Festivals a year</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGEND ============ -->
+    <section class="section legend" id="legend" aria-labelledby="legendTitle">
+      <div class="container legend-grid">
+        <div class="legend-sticky">
+          <div class="legend-stage" id="legendStage" data-step="0" aria-hidden="true">
+            <div class="legend-halo"></div>
+            <div class="legend-orb"></div>
+            <div class="legend-rings"><i></i><i></i><i></i></div>
+            <span class="legend-word" lang="sa">धवल</span>
+          </div>
+          <p class="legend-caption" aria-hidden="true"><span id="legendCaption">A miracle of redemption</span></p>
+        </div>
+
+        <div class="legend-steps">
+          <span class="eyebrow"><span class="eyebrow-line"></span> Mythical Origin</span>
+          <h2 class="section-title" id="legendTitle">The legend of the <em>White Lord</em></h2>
+
+          <article class="legend-step" data-step="0" data-caption="A miracle of redemption">
+            <span class="legend-index">I</span>
+            <p>According to local folklore, a thief once stole a black bull calf from a nearby village and fled into
+              the temple to hide from an angry crowd. Surrounded, he prayed desperately to Lord Shiva for protection.</p>
+          </article>
+          <article class="legend-step" data-step="1" data-caption="The black calf">
+            <span class="legend-index">II</span>
+            <p>Taking pity on him, the Lord appeared as a Sanyassin and asked the crowd the cause of their agitation.
+              Told that the thief was hiding in the sanctum with the black calf, the sanyassin brought the calf outside.</p>
+          </article>
+          <article class="legend-step" data-step="2" data-caption="Transformed to white">
+            <span class="legend-index">III</span>
+            <p>To the crowd's shock, the calf was no longer black. Its coat had become a pristine, snow-white colour.
+              Believing they had accused an innocent man, they let him go. The sanyassin vanished into thin air.</p>
+          </article>
+          <article class="legend-step" data-step="3" data-caption="Dhabala + Eswar = Dhabaleswara">
+            <span class="legend-index">IV</span>
+            <p>The thief realised it was the Lord of the Universe who had answered his plea. He confessed, apologised,
+              and vowed to spend his life in the Lord's service. <em>Dhabala</em> means white and <em>Eswar</em> means Lord,
+              remembering Shiva as the White Lord who showed boundless mercy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE with interactive hotspots ============ -->
+    <section class="section architecture" aria-labelledby="archTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Art, Culture &amp; Architecture</span>
+            <h2 class="section-title" id="archTitle">Explore the <em>temple</em></h2>
+            <p class="section-description">Built in the Kalinga tradition of Odisha's temples. Tap the glowing points to discover each part.</p>
+          </div>
+        </div>
+
+        <div class="explorer" data-reveal>
+          <figure class="explorer-figure" id="explorer">
+            <img src="images/temple-exterior.jpg" alt="Exterior of Baba Dhabaleswara Mandira with stepped roofs, golden crowns and flags" loading="lazy" decoding="async">
+            <button type="button" class="hotspot" style="--x:31%;--y:9%" data-title="Kalasa &amp; Crown" data-text="Golden kalasas crown each roof, the auspicious finial that marks the sacred axis rising above the sanctum.">
+              <span class="sr-only">Kalasa and crown</span></button>
+            <button type="button" class="hotspot" style="--x:61%;--y:8%" data-title="Sacred Flags" data-text="Saffron and white flags fly above the shrines. Changing the flags is an act of devotion performed on auspicious days.">
+              <span class="sr-only">Sacred flags</span></button>
+            <button type="button" class="hotspot" style="--x:27%;--y:30%" data-title="Lion Figures" data-text="Golden lions guard the crowns of the roofs, a classic Kalinga motif symbolising protection and royal power.">
+              <span class="sr-only">Lion figures</span></button>
+            <button type="button" class="hotspot" style="--x:47%;--y:47%" data-title="Pidha Roofs" data-text="Stepped, tiered roofs painted saffron and white rise in layers, a hallmark of Odisha's temple architecture.">
+              <span class="sr-only">Pidha roofs</span></button>
+            <button type="button" class="hotspot" style="--x:21%;--y:75%" data-title="Shrine Tiles" data-text="Painted tiles of deities adorn the outer walls, inviting devotees to pray as they walk around the temple.">
+              <span class="sr-only">Shrine tiles</span></button>
+            <button type="button" class="hotspot" style="--x:75%;--y:84%" data-title="Guardian Entrance" data-text="A doorway flanked by guardian lion statues. The doorway itself is honoured each morning during Dwarapuja.">
+              <span class="sr-only">Guardian entrance</span></button>
+          </figure>
+          <aside class="explorer-panel" id="explorerPanel" aria-live="polite">
+            <span class="explorer-kicker">Tap a point</span>
+            <h3 id="explorerTitle">Kalinga Temple Architecture</h3>
+            <p id="explorerText">Tiered roofs, golden kalasas, guardian lions and painted shrine tiles together form the sacred silhouette of Baba Dhabaleswara Mandira.</p>
+            <div class="tags">
+              <span><iconify-icon icon="lucide:landmark"></iconify-icon> Kalinga style</span>
+              <span><iconify-icon icon="lucide:crown"></iconify-icon> Golden kalasas</span>
+              <span><iconify-icon icon="lucide:shield"></iconify-icon> Lion guardians</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DAILY RITUALS ============ -->
+    <section class="section rituals" id="rituals" aria-labelledby="ritualsTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Plan Your Visit</span>
+            <h2 class="section-title" id="ritualsTitle">Daily <em>Rituals</em></h2>
+            <p class="section-description">
+              The day at the temple, from the first lamp before dawn to the last aarti at night.
+              The live marker follows Indian Standard Time. Tap any ritual for its meaning and visitor tips.
+            </p>
+          </div>
+        </div>
+
+        <div class="rituals-layout">
+          <div class="ritual-dial-wrap" data-reveal>
+            <svg class="ritual-dial" id="ritualDial" viewBox="-44 -44 408 408" role="img"
+                 aria-label="24-hour dial of today's ritual timings"></svg>
+            <div class="ritual-dial-center">
+              <span class="dial-time" id="dialTime">--:--</span>
+              <span class="dial-label">IST</span>
+            </div>
+          </div>
+
+          <div class="rituals-table-wrap" data-reveal>
+            <table class="rituals-table">
+              <caption class="sr-only">Daily ritual schedule</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Ritual</th><th scope="col">Access</th><th scope="col"><span class="sr-only">Details</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="time-label">04:30–05:00 AM</span></td><td><strong>Mangala Alati</strong><small>Early morning awakening</small></td><td><span class="status status-public">Public Allowed</span></td><td><a href="#contact" class="table-link">Enquire</a></td></tr>
+                <tr><td><span class="time-label">05:00–06:00 AM</span></td><td><strong>Dwarapuja &amp; Mahasnana</strong><small>Door worship and sacred bath</small></td><td><span class="status status-public">Public Allowed</span></td><td><a href="#contact" class="table-link">Enquire</a></td></tr>
+                <tr><td><span class="time-label">08:30–09:15 AM</span></td><td><strong>Balabhoga &amp; Morning Aarti</strong><small>Morning offering and worship</small></td><td><span class="status status-public">Public Allowed</span></td><td><a href="#contact" class="table-link">Enquire</a></td></tr>
+                <tr><td><span class="time-label">11:30 AM–12:00 PM</span></td><td><strong>Raja Bhoga</strong><small>Mid-day royal feast</small></td><td><span class="status status-restricted">Clergy Only</span></td><td><span class="table-muted">Internal</span></td></tr>
+                <tr><td><span class="time-label">12:00–01:00 PM</span></td><td><strong>Rudra Abhisheka</strong><small>Mid-day worship</small></td><td><span class="status status-public">Public Allowed</span></td><td><a href="#contact" class="table-link">Enquire</a></td></tr>
+                <tr><td><span class="time-label">01:00–04:00 PM</span></td><td><strong>Pahada</strong><small>Temple doors closed</small></td><td><span class="status status-closed">Closed</span></td><td><span class="table-muted">Rest period</span></td></tr>
+                <tr><td><span class="time-label">06:30–07:30 PM</span></td><td><strong>Sandhya Aarti</strong><small>Twilight offering</small></td><td><span class="status status-public">Public Allowed</span></td><td><a href="#contact" class="table-link">Enquire</a></td></tr>
+                <tr><td><span class="time-label">09:30–10:00 PM</span></td><td><strong>Shayan Aarti</strong><small>Cosmic rest</small></td><td><span class="status status-restricted">Clergy Only</span></td><td><span class="table-muted">Internal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="table-disclaimer">
+          <iconify-icon icon="lucide:info"></iconify-icon>
+          Timings may vary on festival days. Please confirm with the temple administration before planning a special visit.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ MAHA SHIVARATRI: the great night timeline ============ -->
+    <section class="section shivaratri" id="shivaratri" aria-labelledby="shivTitle">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> The Ritual Timeline <span class="eyebrow-line"></span></span>
+          <h2 class="section-title" id="shivTitle">Maha Shivaratri: <em>The Great Night</em></h2>
+          <p class="section-description">The most significant festival at Dhabaleswara Mandir, followed in strict order through the night.</p>
+        </div>
+
+        <ol class="night-timeline" id="nightTimeline">
+          <li class="night-step" data-reveal>
+            <figure><img src="images/harihara-bheta.jpg" alt="Harihara Bheta and abhishekam" loading="lazy"></figure>
+            <div><span class="night-time">Dawn to Dusk</span><h3>Harihara Bheta &amp; Abhishekam</h3>
+              <p>The Swayambhu Shiva Lingam is continuously bathed with water, milk, honey, curd and ghee. Devotees line up for hours to offer freshly plucked bel leaves.</p></div>
+          </li>
+          <li class="night-step" data-reveal>
+            <figure><img src="images/jagrata-deepa.jpg" alt="Earthen lamp lit for Jagrata" loading="lazy"></figure>
+            <div><span class="night-time">8:00 PM onwards</span><h3>Jagrata &amp; Akhanda Deepa</h3>
+              <p>The sanctum glows with earthen lamps as devotees keep the night-long vigil, chanting Om Namah Shivaya to ward off spiritual darkness.</p></div>
+          </li>
+          <li class="night-step" data-reveal>
+            <figure><img src="images/bedha-parikrama.jpg" alt="Midnight Bedha Parikrama" loading="lazy"></figure>
+            <div><span class="night-time">Midnight</span><h3>The Midnight Bedha Parikrama</h3>
+              <p>Priests perform the final and most intense round of meditative rituals inside the Garbha Griha, preparing the deity for the grand finale.</p></div>
+          </li>
+          <li class="night-step" data-reveal>
+            <figure><img src="images/maha-deepa.jpg" alt="Lifting of the Maha Deepa" loading="lazy"></figure>
+            <div><span class="night-time">Late night · Pre-dawn</span><h3>The Lifting of the Maha Deepa</h3>
+              <p>Servitors carry a great flaming lamp to the top of the temple. When the flame is secured aloft, bells ring out and devotees break their day-long fast.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ BADA OSHA ============ -->
+    <section class="section badaosha" id="badaosha" aria-labelledby="oshaTitle">
+      <div class="container badaosha-grid">
+        <div data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> The Great Fasting</span>
+          <h2 class="section-title" id="oshaTitle">Bada Osha at <em>Dhabaleswar</em></h2>
+          <p class="section-description">
+            Bada means great and Osha means sacred fast. Falling on Kartika Shukla Chaturdashi, the climax of the five-day
+            Panchuka, it is the biggest festival of Dhabaleswar, famous for its grand fair and Gaja Bhoga. Unlike many
+            oshas, it is observed by both men and women seeking purification, good health and peace.
+          </p>
+          <button type="button" class="text-link" data-festival="Bada Osha">Legends of King Krutu &amp; Lord Indra <iconify-icon icon="lucide:arrow-right"></iconify-icon></button>
+        </div>
+        <div class="prasad-cards">
+          <article class="prasad-card tilt spotlight" data-reveal>
+            <span class="prasad-emoji" aria-hidden="true">🍚</span>
+            <h3>Gaja Bhoga</h3><small>Also known as Gaja Pitha</small>
+            <p>A large white dumpling of Arua rice flour stuffed with coconut, jaggery, cardamom and camphor, offered late at night.</p>
+          </article>
+          <article class="prasad-card tilt spotlight" data-reveal>
+            <span class="prasad-emoji" aria-hidden="true">🥛</span>
+            <h3>Tarana Prasad</h3><small>A cooling white offering</small>
+            <p>Rice water, curd, milk, black pepper and sugar: soothing for devotees ending a long fast.</p>
+          </article>
+          <article class="prasad-card tilt spotlight" data-reveal>
+            <span class="prasad-emoji" aria-hidden="true">🪷</span>
+            <h3>White Offerings</h3><small>For the White Lord</small>
+            <p>108 pitchers of holy water, the Bada Singhar Besha, and white lotus, jasmine, cloth and fruit through the night.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FESTIVALS ============ -->
+    <section class="section festivals" id="festivals" aria-labelledby="festivalsTitle">
+      <div class="container">
+        <div class="festival-intro">
+          <figure class="festival-intro-image reveal-clip" data-reveal>
+            <img src="images/odia-art.jpg" alt="Traditional Odia folk painting of village life" loading="lazy" decoding="async">
+            <figcaption class="image-label">Odia Culture</figcaption>
+          </figure>
+          <div class="festival-intro-content" data-reveal>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Celebrating Our Heritage</span>
+            <h2 class="section-title" id="festivalsTitle">Bāra Māsare <em>Tera Parba</em></h2>
+            <blockquote class="big-quote">"Thirteen festivals in twelve months"</blockquote>
+            <p class="section-description">Odisha is a land of colourful festivals, where spirituality is woven into daily life. At Dhabaleswara Mandir, Maha Shivaratri, Bada Osha and Kartika Purnima are observed with immense devotion. Tap a festival to read its story.</p>
+            <a href="#contact" class="text-link" data-subject="Festival Information">Ask about festival visits <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
+          </div>
+        </div>
+
+        <div class="festival-grid">
+          <article class="festival-card"><span class="festival-number">01</span><div class="festival-icon"><iconify-icon icon="lucide:moon-star"></iconify-icon></div><h3>Maha Shivaratri</h3><p>The Great Night of Shiva, celebrated with night-long prayers and rituals.</p></article>
+          <article class="festival-card"><span class="festival-number">02</span><div class="festival-icon"><iconify-icon icon="lucide:flame"></iconify-icon></div><h3>Bada Osha</h3><p>The biggest festival of Dhabaleswar, famous for its grand fair and Gaja Bhoga.</p></article>
+          <article class="festival-card"><span class="festival-number">03</span><div class="festival-icon"><iconify-icon icon="lucide:heart"></iconify-icon></div><h3>Sitalasasti</h3><p>The divine marriage of Lord Shiva and Goddess Parvati, celebrated with grand processions.</p></article>
+          <article class="festival-card"><span class="festival-number">04</span><div class="festival-icon"><iconify-icon icon="lucide:sun"></iconify-icon></div><h3>Makar Sankranti</h3><p>The Sun's transition, celebrated with holy dips and the Makar Chaula offering.</p></article>
+          <article class="festival-card"><span class="festival-number">05</span><div class="festival-icon"><iconify-icon icon="lucide:glass-water"></iconify-icon></div><h3>Pana Sankranti</h3><p>Odia New Year with cooling Pana, temple worship and prayers for a blessed year.</p></article>
+          <article class="festival-card"><span class="festival-number">06</span><div class="festival-icon"><iconify-icon icon="lucide:shell"></iconify-icon></div><h3>Naga Chaturthi</h3><p>Serpent worship with prayers for protection, fertility and family welfare.</p></article>
+          <article class="festival-card"><span class="festival-number">07</span><div class="festival-icon"><iconify-icon icon="lucide:moon"></iconify-icon></div><h3>Pausha Purnima</h3><p>The winter full moon, with special abhishek, alankara and charity.</p></article>
+          <article class="festival-card"><span class="festival-number">08</span><div class="festival-icon"><iconify-icon icon="lucide:palette"></iconify-icon></div><h3>Dola Purnima</h3><p>The festival of colours, celebrated with divine processions.</p></article>
+          <article class="festival-card"><span class="festival-number">09</span><div class="festival-icon"><iconify-icon icon="lucide:sailboat"></iconify-icon></div><h3>Kartika Purnima</h3><p>Boita Bandana, remembering the maritime glory of ancient Kalinga.</p></article>
+        </div>
+
+        <div class="monthly" data-reveal>
+          <h3>Monthly observances</h3>
+          <div class="monthly-grid">
+            <div><strong>Sankranti</strong><p>Each month, as the sun enters a new sign, with special prayers for a prosperous month ahead.</p></div>
+            <div><strong>Pradosha</strong><p>Twice a month at twilight: special abhishek and pujas for the removal of karmic burdens.</p></div>
+            <div><strong>Masa Shivaratri</strong><p>The 14th night of the dark fortnight: a monthly vigil in the spirit of Maha Shivaratri.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> For Every Devotee <span class="eyebrow-line"></span></span>
+          <h2 class="section-title" id="servicesTitle">Devotee <em>Services</em></h2>
+          <p class="section-description">Information and assistance for poojas, prasad, sevas and your visit.</p>
+        </div>
+
+        <div class="bento">
+          <article class="service-card tilt spotlight bento-wide" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:flame"></iconify-icon></div>
+            <h3>Pooja Booking</h3>
+            <p>Enquire about poojas and sevas conducted in the temple, including Rudra Abhisheka and Sandhya Aarti.</p>
+            <a href="#seva" class="service-link" data-seva="Rudra Abhisheka">Request a pooja <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+          <article class="service-card tilt spotlight" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:utensils"></iconify-icon></div>
+            <h3>Prasad</h3>
+            <p>Ask about blessed prasad from the temple, from Balabhoga to festival Gaja Bhoga.</p>
+            <a href="#contact" class="service-link" data-subject="Devotee Services">Get information <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+          <article class="service-card tilt spotlight" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:calendar-check"></iconify-icon></div>
+            <h3>Special Seva</h3>
+            <p>Arrange special sevas for important occasions and festivals.</p>
+            <a href="#seva" class="service-link" data-seva="Special Festival Seva">Request a seva <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+          <article class="service-card tilt spotlight" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:hand-heart"></iconify-icon></div>
+            <h3>Donate</h3>
+            <p>Support temple activities and maintenance through the official temple website.</p>
+            <a href="https://www.dhabaleswarmandira.com/" target="_blank" rel="noopener noreferrer" class="service-link">Donate on official site <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+          <article class="service-card tilt spotlight" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:map-pin"></iconify-icon></div>
+            <h3>Plan Your Visit</h3>
+            <p>Directions straight to the temple in Gurujanga, Khordha.</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.196109,85.620378" target="_blank" rel="noopener noreferrer" class="service-link">Get directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+          <article class="service-card tilt spotlight bento-wide" data-reveal>
+            <div class="service-icon"><iconify-icon icon="lucide:messages-square"></iconify-icon></div>
+            <h3>Helpdesk</h3>
+            <p>Need assistance? Reach the support hotline, email or our social channels.</p>
+            <a href="#help" class="service-link">Open Help &amp; Support <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEVA REQUEST: preferred date + live slot availability ============ -->
+    <section class="section seva" id="seva" aria-labelledby="sevaTitle">
+      <div class="container seva-grid">
+        <div class="seva-intro" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> Pooja &amp; Seva</span>
+          <h2 class="section-title" id="sevaTitle">Request a <em>Seva</em></h2>
+          <p class="section-description">Choose a seva, a date and a time that suits you. Slots that clash with temple rituals, the afternoon rest (Pahada) or times already passed are shown as unavailable. The temple office confirms every request by phone or email.</p>
+          <ul class="seva-steps">
+            <li><span>1</span><div><strong>Choose your seva</strong><small>Abhisheka, archana, deepa or annadana</small></div></li>
+            <li><span>2</span><div><strong>Pick a date and an open slot</strong><small>Up to 90 days ahead, in IST</small></div></li>
+            <li><span>3</span><div><strong>Receive confirmation</strong><small>With a reference number and offering details</small></div></li>
+          </ul>
+          <p class="seva-note"><iconify-icon icon="lucide:info"></iconify-icon> Offering amounts and materials are shared by the office when it confirms your request. On festival days slots depend on the festival schedule.</p>
+        </div>
+
+        <div class="contact-card seva-card" data-reveal>
+          <form id="sevaForm" data-enquiry-form data-compose="seva" novalidate>
+            <div class="seva-picker" role="radiogroup" aria-label="Seva">
+              <label class="seva-option"><input type="radio" name="seva" value="Rudra Abhisheka" required checked><span><iconify-icon icon="lucide:droplets"></iconify-icon><strong>Rudra Abhisheka</strong><small>Sacred bathing of the Shivalinga with Vedic chants</small></span></label>
+              <label class="seva-option"><input type="radio" name="seva" value="Archana (Name &amp; Gotra)"><span><iconify-icon icon="lucide:scroll-text"></iconify-icon><strong>Archana</strong><small>Prayer offered in your name and gotra</small></span></label>
+              <label class="seva-option"><input type="radio" name="seva" value="Bilwa Patra Seva"><span><iconify-icon icon="lucide:leaf"></iconify-icon><strong>Bilwa Patra</strong><small>Offering of sacred bel leaves to Mahadev</small></span></label>
+              <label class="seva-option"><input type="radio" name="seva" value="Deepa Seva"><span><iconify-icon icon="lucide:flame"></iconify-icon><strong>Deepa Seva</strong><small>Ghee lamps lit during the evening aarti</small></span></label>
+              <label class="seva-option"><input type="radio" name="seva" value="Annadana / Prasad Seva"><span><iconify-icon icon="lucide:soup"></iconify-icon><strong>Annadana</strong><small>Sponsor prasad for devotees</small></span></label>
+              <label class="seva-option"><input type="radio" name="seva" value="Special Festival Seva"><span><iconify-icon icon="lucide:sparkles"></iconify-icon><strong>Festival Seva</strong><small>Shivaratri, Bada Osha, Kartika and more</small></span></label>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <input id="sDate" type="date" name="date" required>
+                <label for="sDate" class="label-static">Preferred date</label>
+              </div>
+              <div class="field">
+                <input id="sPeople" type="number" name="people" min="1" max="50" value="1" required>
+                <label for="sPeople" class="label-static">Devotees attending</label>
+              </div>
+            </div>
+
+            <fieldset class="slot-picker">
+              <legend>Preferred time <small id="slotSummary">Pick a date to see open slots</small></legend>
+              <div class="slots" id="sevaSlots"></div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <input id="sName" type="text" name="name" placeholder=" " autocomplete="name" maxlength="100" required>
+                <label for="sName">Your name</label>
+              </div>
+              <div class="field">
+                <input id="sEmail" type="email" name="email" placeholder=" " autocomplete="email" maxlength="150" required>
+                <label for="sEmail">Email address</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <input id="sPhone" type="tel" name="phone" placeholder=" " autocomplete="tel" maxlength="30" pattern="[0-9+()\-\s]{0,30}">
+                <label for="sPhone">Phone / WhatsApp <small>(recommended)</small></label>
+              </div>
+              <div class="field">
+                <input id="sGotra" type="text" name="gotra" placeholder=" " maxlength="200">
+                <label for="sGotra">Gotra / names for sankalpa <small>(optional)</small></label>
+              </div>
+            </div>
+            <div class="field">
+              <textarea id="sNotes" name="notes" rows="2" placeholder=" " maxlength="800"></textarea>
+              <label for="sNotes">Anything the office should know? <small>(optional)</small></label>
+            </div>
+            <button type="submit" class="button button-gold form-submit">
+              <span class="btn-label">Send Seva Request</span><iconify-icon icon="lucide:send"></iconify-icon>
+            </button>
+            <p class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY: 3D carousel + videos ============ -->
+    <section class="section media" id="media" aria-labelledby="mediaTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Divine Visuals</span>
+            <h2 class="section-title" id="mediaTitle">Moments of <em>Divinity</em></h2>
+            <p class="section-description">Drag or swipe the ring of photographs. Tap a photo to open it.</p>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="icon-button" id="carouselPrev" aria-label="Previous photo"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
+            <button type="button" class="icon-button" id="carouselNext" aria-label="Next photo"><iconify-icon icon="lucide:chevron-right"></iconify-icon></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel" id="carousel" data-reveal>
+        <div class="carousel-ring" id="carouselRing">
+          <button type="button" class="carousel-item" data-lightbox data-src="images/temple-exterior.jpg" data-caption="Temple Outer View"><img src="images/temple-exterior.jpg" alt="Temple exterior" loading="lazy"><span>Temple Outer View</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/lord-dhabaleswar.jpg" data-caption="Lord Dhabaleswar"><img src="images/lord-dhabaleswar.jpg" alt="Lord Dhabaleswar" loading="lazy"><span>Lord Dhabaleswar</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/shiva-parvati.jpg" data-caption="Divine Serenity"><img src="images/shiva-parvati.jpg" alt="Shiva and Parvati idols" loading="lazy"><span>Divine Serenity</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/mangala-alati.jpg" data-caption="Auspicious Shivalinga"><img src="images/mangala-alati.jpg" alt="Shivalinga decorated for worship" loading="lazy"><span>Auspicious Shivalinga</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/sanctum-worship.jpg" data-caption="Sitalasasti Celebrations"><img src="images/sanctum-worship.jpg" alt="Priests at the sanctum during Sitalasasti" loading="lazy"><span>Sitalasasti</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/shivalinga-offerings.jpg" data-caption="Divine Morning"><img src="images/shivalinga-offerings.jpg" alt="Shivalinga with flower offerings" loading="lazy"><span>Divine Morning</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/festival-palanquin.jpg" data-caption="Festival Palanquin"><img src="images/festival-palanquin.jpg" alt="Decorated festival palanquin" loading="lazy"><span>Festival Palanquin</span></button>
+          <button type="button" class="carousel-item" data-lightbox data-src="images/temple-bedha-gate.jpg" data-caption="Temple Bedha Gate"><img src="images/temple-bedha-gate.jpg" alt="Carved arch of the temple bedha" loading="lazy"><span>Bedha Gate</span></button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="video-grid">
+          <article class="video-card" data-reveal>
+            <div class="video-frame"><video controls preload="none" playsinline poster="images/temple-exterior.jpg"><source src="https://www.dhabaleswarmandira.com/assets/templevideo1-J0hdkTWA.mp4" type="video/mp4"></video></div>
+            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Temple View</h3><p>Peaceful surroundings of the mandir.</p></div></div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-frame"><video controls preload="none" playsinline poster="images/sanctum-worship.jpg"><source src="https://www.dhabaleswarmandira.com/assets/sandya-C68wGklY.mp4" type="video/mp4"></video></div>
+            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Sandhya Aarti</h3><p>The twilight offering of lights.</p></div></div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-frame"><video controls preload="none" playsinline poster="images/shivalinga-offerings.jpg"><source src="https://www.dhabaleswarmandira.com/assets/mainvedio-ky1hIlB9.mp4" type="video/mp4"></video></div>
+            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Mahasnana</h3><p>The sacred morning bath.</p></div></div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-frame"><video controls preload="none" playsinline poster="images/mangala-alati.jpg"><source src="https://www.dhabaleswarmandira.com/assets/templevideo2-HdmS47vB.mp4" type="video/mp4"></video></div>
+            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Devotional Moments</h3><p>Experience moments of faith.</p></div></div>
+          </article>
+          <article class="video-card" data-reveal>
+            <div class="video-frame"><video controls preload="none" playsinline poster="images/temple-bedha-gate.jpg"><source src="https://www.dhabaleswarmandira.com/assets/bedhav-BQ3lrquV.mp4" type="video/mp4"></video></div>
+            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Temple Bedha</h3><p>Around the temple boundary.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFFER A PRAYER (interactive) ============ -->
+    <section class="section prayer" id="prayer" aria-labelledby="prayerTitle">
+      <div class="container prayer-grid">
+        <div data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> Offer Your Prayer</span>
+          <h2 class="section-title" id="prayerTitle">Ring the bell, <em>light a diya</em></h2>
+          <p class="section-description">A small moment of devotion from wherever you are. Ring the temple ghanta, or light a lamp for Baba Dhabaleswara.</p>
+          <p class="diya-count" id="diyaCount" aria-live="polite"></p>
+        </div>
+
+        <div class="prayer-stage" data-reveal>
+          <button type="button" class="bell" id="bellButton" aria-label="Ring the temple bell">
+            <svg viewBox="0 0 120 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="bellGold" x1="0" x2="1">
+                  <stop offset="0" stop-color="#8a5a12"/><stop offset=".35" stop-color="#ffd98a"/><stop offset=".6" stop-color="#f2b84b"/><stop offset="1" stop-color="#7a4a0a"/>
+                </linearGradient>
+              </defs>
+              <rect x="55" y="0" width="10" height="16" rx="3" fill="url(#bellGold)"/>
+              <circle cx="60" cy="20" r="9" fill="none" stroke="url(#bellGold)" stroke-width="5"/>
+              <path d="M60 28c-24 0-34 22-34 46v26l-12 14h92l-12-14V74c0-24-10-46-34-46z" fill="url(#bellGold)"/>
+              <rect x="12" y="112" width="96" height="8" rx="4" fill="#b07a20"/>
+              <circle class="bell-clapper" cx="60" cy="130" r="9" fill="#c98a24"/>
+            </svg>
+            <span class="bell-label">Ring the bell</span>
+          </button>
+
+          <button type="button" class="diya" id="diyaButton" aria-label="Light a diya" aria-pressed="false">
+            <span class="diya-flame" aria-hidden="true"><i></i></span>
+            <svg viewBox="0 0 140 70" aria-hidden="true">
+              <path d="M8 22c10 30 40 42 62 42s52-12 62-42c-18 8-40 12-62 12S26 30 8 22z" fill="#c4561c"/>
+              <path d="M8 22c18 8 40 12 62 12s44-4 62-12" fill="none" stroke="#ff9a3c" stroke-width="3"/>
+              <path d="M30 44c12 8 26 10 40 10s28-2 40-10" fill="none" stroke="#7a2e0a" stroke-width="2" stroke-dasharray="4 6"/>
+            </svg>
+            <span class="bell-label" id="diyaLabel">Light a diya</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT: map + contact ============ -->
+    <section class="section visit" id="visit" aria-labelledby="visitTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Temple Location</span>
+            <h2 class="section-title" id="visitTitle">Plan your <em>visit</em></h2>
+            <p class="section-description">The temple is in Gurujanga, easily reached from Khordha town and nearby villages.</p>
+          </div>
+          <div class="visit-actions">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.196109,85.620378" class="button button-gold magnetic" target="_blank" rel="noopener noreferrer">
+              <iconify-icon icon="lucide:navigation"></iconify-icon> Get Directions
+            </a>
+            <button type="button" class="button button-glass-dark magnetic" id="shareButton">
+              <iconify-icon icon="lucide:share-2"></iconify-icon> Share
+            </button>
+          </div>
+        </div>
+
+        <div class="map-card" data-reveal>
+          <iframe
+            title="Map showing Baba Dhabaleswara Mandira, Gurujanga, Khordha"
+            src="https://www.google.com/maps?q=20.196109,85.620378&amp;z=15&amp;hl=en&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-pin-card">
+            <img src="images/logo-96.png" alt="" width="48" height="48">
+            <div>
+              <strong>Baba Dhabaleswara Mandira</strong>
+              <span>Gurujanga, Khordha, Odisha · 20.1961° N, 85.6204° E</span>
+              <a href="https://www.google.com/maps?cid=9658815215708587864" target="_blank" rel="noopener noreferrer">View on Google Maps <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to reach + visitor guidelines -->
+      <div class="container reach" aria-labelledby="reachTitle">
+        <h3 class="sub-title" id="reachTitle" data-reveal>How to reach</h3>
+        <div class="reach-grid">
+          <article class="reach-card" data-reveal>
+            <span class="reach-icon"><iconify-icon icon="lucide:plane"></iconify-icon></span>
+            <h4>By air</h4>
+            <p>Biju Patnaik International Airport, Bhubaneswar, is the nearest airport, about 30 km by road. Taxis and app cabs run to Khordha.</p>
+          </article>
+          <article class="reach-card" data-reveal>
+            <span class="reach-icon"><iconify-icon icon="lucide:train-front"></iconify-icon></span>
+            <h4>By rail</h4>
+            <p>Khordha Road Junction (KUR) at Jatni is about 10 km away and is served by most trains on the Howrah–Chennai line. Bhubaneswar (BBS) is the other major station.</p>
+          </article>
+          <article class="reach-card" data-reveal>
+            <span class="reach-icon"><iconify-icon icon="lucide:bus"></iconify-icon></span>
+            <h4>By road</h4>
+            <p>Khordha town lies on NH-16, between Bhubaneswar and Berhampur. Buses stop at the Khordha bus stand, a short auto ride from Gurujanga.</p>
+          </article>
+          <article class="reach-card" data-reveal>
+            <span class="reach-icon"><iconify-icon icon="lucide:car-taxi-front"></iconify-icon></span>
+            <h4>Local travel</h4>
+            <p>Autos and e-rickshaws run from Khordha town to the temple. Use the directions button above for live turn-by-turn navigation.</p>
+          </article>
+        </div>
+        <p class="table-disclaimer"><iconify-icon icon="lucide:info"></iconify-icon> Distances are approximate road distances from the temple.</p>
+
+        <div class="guidelines" data-reveal>
+          <h3 class="sub-title">Visitor guidelines</h3>
+          <ul>
+            <li><iconify-icon icon="lucide:footprints"></iconify-icon><span><strong>Footwear</strong> is removed before entering the temple premises.</span></li>
+            <li><iconify-icon icon="lucide:shirt"></iconify-icon><span><strong>Modest, traditional clothing</strong> is appreciated, especially for rituals.</span></li>
+            <li><iconify-icon icon="lucide:camera-off"></iconify-icon><span><strong>Photography</strong> inside the sanctum: please ask the temple staff first.</span></li>
+            <li><iconify-icon icon="lucide:volume-x"></iconify-icon><span><strong>Silence and queue discipline</strong> help everyone get a peaceful darshan.</span></li>
+            <li><iconify-icon icon="lucide:clock-alert"></iconify-icon><span><strong>Doors close for Pahada</strong> between 1:00 and 4:00 PM. Plan around it.</span></li>
+            <li><iconify-icon icon="lucide:shield-check"></iconify-icon><span><strong>Keep valuables safe</strong> and follow instructions from volunteers on festival days.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Nearby places (photos: Wikimedia Commons, CC BY-SA) -->
+      <div class="container nearby" id="nearby" aria-labelledby="nearbyTitle">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Around Khordha</span>
+            <h3 class="section-title" id="nearbyTitle">Nearby <em>sacred places</em></h3>
+            <p class="section-description">Make a day of your pilgrimage. These places are an easy drive from the temple.</p>
+          </div>
+        </div>
+        <div class="nearby-grid">
+          <article class="nearby-card tilt" data-reveal>
+            <img src="images/nearby/barunei.jpg" alt="Maa Barunei Temple at the foot of Barunei Hill" loading="lazy" width="1100" height="825">
+            <div class="nearby-body"><span class="nearby-distance">≈ 4 km</span><h4>Maa Barunei Temple &amp; Hill</h4><p>Shrine of the goddess Barunei at the foot of the hill, linked to the history of the Khurda kings and the Paika rebellion of 1817.</p>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;origin=20.196109,85.620378&amp;destination=Maa+Barunei+Temple+Khordha" target="_blank" rel="noopener noreferrer">Directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a></div>
+          </article>
+          <article class="nearby-card tilt" data-reveal>
+            <img src="images/nearby/lingaraj.jpg" alt="Lingaraj Temple, Bhubaneswar" loading="lazy" width="1100" height="825">
+            <div class="nearby-body"><span class="nearby-distance">≈ 30 km</span><h4>Lingaraj Temple, Bhubaneswar</h4><p>The great 11th-century Kalinga-style temple of Lord Shiva as Harihara, the heart of Odisha's temple city.</p>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;origin=20.196109,85.620378&amp;destination=Lingaraj+Temple+Bhubaneswar" target="_blank" rel="noopener noreferrer">Directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a></div>
+          </article>
+          <article class="nearby-card tilt" data-reveal>
+            <img src="images/nearby/atri.jpg" alt="Hot spring at Atri, Khordha" loading="lazy" width="1100" height="825">
+            <div class="nearby-body"><span class="nearby-distance">≈ 35 km</span><h4>Atri Hot Spring &amp; Hatakeshwar</h4><p>A natural sulphur spring beside the Hatakeshwar temple of Lord Shiva, visited by pilgrims for a holy dip.</p>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;origin=20.196109,85.620378&amp;destination=Atri+Hot+Spring+Khordha" target="_blank" rel="noopener noreferrer">Directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a></div>
+          </article>
+          <article class="nearby-card tilt" data-reveal>
+            <img src="images/nearby/chilika.jpg" alt="Fishing boats on Chilika Lake" loading="lazy" width="1100" height="633">
+            <div class="nearby-body"><span class="nearby-distance">≈ 75 km</span><h4>Chilika Lake</h4><p>Asia's largest brackish-water lagoon, with the island shrine of Maa Kalijai, dolphins and winter migratory birds.</p>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;origin=20.196109,85.620378&amp;destination=Chilika+Lake+Balugaon" target="_blank" rel="noopener noreferrer">Directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a></div>
+          </article>
+        </div>
+        <p class="photo-credits">Photos via Wikimedia Commons, licensed CC BY-SA:
+          <a href="https://commons.wikimedia.org/wiki/File:Maa_Barunei_Temple.jpg" target="_blank" rel="noopener noreferrer">Bhubaneswar2009</a> (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Lingaraj_Temple,_Bhubaneswar,_Odisha_2.jpg" target="_blank" rel="noopener noreferrer">Athulvis</a> (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Hot_Spring_Atri_Khordha_Odisha_1_1.jpg" target="_blank" rel="noopener noreferrer">Krupasindhu Muduli</a> (CC BY-SA 3.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Chilika_lake_fishing_boats.jpg" target="_blank" rel="noopener noreferrer">Phadke09</a> (CC BY-SA 4.0). Resized for the web.</p>
+      </div>
+
+      <div class="container contact-grid" id="contact">
+        <div class="contact-content" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> We Are Here to Help</span>
+          <h2 class="section-title" id="contactTitle">Connect with <em>Our Temple</em></h2>
+          <p class="section-description">Questions about visiting, daily rituals, festivals or devotee services? Send an enquiry and the temple office will get back to you.</p>
+
+          <ul class="contact-list">
+            <li><span class="contact-icon"><iconify-icon icon="lucide:map-pin"></iconify-icon></span><div><strong>Temple Location</strong><p>Gurujanga, Khordha, Odisha, India</p></div></li>
+            <li><span class="contact-icon"><iconify-icon icon="lucide:phone"></iconify-icon></span><div><strong>Helpdesk</strong><a href="tel:+919337287145">+91 93372 87145</a></div></li>
+            <li><span class="contact-icon"><iconify-icon icon="lucide:clock"></iconify-icon></span><div><strong>Support Hours</strong><p>6:00 AM – 9:00 PM (IST)</p></div></li>
+          </ul>
+        </div>
+
+        <div class="contact-card" data-reveal>
+          <div class="form-heading">
+            <span class="form-heading-icon"><iconify-icon icon="lucide:mail"></iconify-icon></span>
+            <div><h3>Send an Enquiry</h3><p>Fill in the form and we will get back to you.</p></div>
+          </div>
+
+          <form id="contactForm" data-enquiry-form novalidate>
+            <div class="form-row">
+              <div class="field">
+                <input id="fName" type="text" name="name" placeholder=" " autocomplete="name" maxlength="100" required>
+                <label for="fName">Your name</label>
+              </div>
+              <div class="field">
+                <input id="fEmail" type="email" name="email" placeholder=" " autocomplete="email" maxlength="150" required>
+                <label for="fEmail">Email address</label>
+              </div>
+            </div>
+            <div class="field">
+              <input id="fPhone" type="tel" name="phone" placeholder=" " autocomplete="tel" maxlength="30" pattern="[0-9+()\-\s]{0,30}">
+              <label for="fPhone">Phone number <small>(optional)</small></label>
+            </div>
+            <div class="field field-select">
+              <select id="fSubject" name="subject" required>
+                <option value="" disabled selected hidden></option>
+                <option value="Temple Visit">Temple Visit</option>
+                <option value="Daily Rituals">Daily Rituals</option>
+                <option value="Festival Information">Festival Information</option>
+                <option value="Devotee Services">Devotee Services</option>
+                <option value="Other">Other</option>
+              </select>
+              <label for="fSubject">Enquiry type</label>
+              <iconify-icon icon="lucide:chevron-down" class="select-chevron"></iconify-icon>
+            </div>
+            <div class="field">
+              <textarea id="fMessage" name="message" rows="4" placeholder=" " maxlength="2000" required></textarea>
+              <label for="fMessage">Your message</label>
+              <span class="char-count" id="charCount" aria-hidden="true">0 / 2000</span>
+            </div>
+            <button type="submit" class="button button-gold form-submit">
+              <span class="btn-label">Send Enquiry</span><iconify-icon icon="lucide:send"></iconify-icon>
+            </button>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HELP & SUPPORT CENTRE ============ -->
+    <section class="section help" id="help" aria-labelledby="helpTitle">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> Help &amp; Support <span class="eyebrow-line"></span></span>
+          <h2 class="section-title" id="helpTitle">How can we <em>help you?</em></h2>
+          <p class="section-description">Find quick answers, reach the temple office, or ask Seva Sahayak, our temple assistant, any time of day.</p>
+        </div>
+
+        <!-- support channels with live availability -->
+        <div class="support-grid">
+          <a class="support-card" href="tel:+919337287145" data-reveal data-support-hours="6-21">
+            <span class="support-icon"><iconify-icon icon="lucide:phone-call"></iconify-icon></span>
+            <strong>Call the helpdesk</strong><span>+91 93372 87145</span>
+            <em class="availability" data-availability>Checking…</em>
+          </a>
+          <a class="support-card" href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" data-reveal data-support-hours="6-21">
+            <span class="support-icon whatsapp"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></span>
+            <strong>WhatsApp</strong><span>Chat with the temple office</span>
+            <em class="availability" data-availability>Checking…</em>
+          </a>
+          <a class="support-card" href="mailto:support@dhabaleswaramandir.in" data-reveal data-support-hours="always">
+            <span class="support-icon"><iconify-icon icon="lucide:mail"></iconify-icon></span>
+            <strong>Email</strong><span>support@dhabaleswaramandir.in</span>
+            <em class="availability is-open">Reply within 1–2 days</em>
+          </a>
+          <button type="button" class="support-card" data-open-chat data-reveal>
+            <span class="support-icon"><iconify-icon icon="lucide:bot-message-square"></iconify-icon></span>
+            <strong>Seva Sahayak</strong><span>Instant answers from the assistant</span>
+            <em class="availability is-open">Available 24 × 7</em>
+          </button>
+        </div>
+
+        <div class="help-layout">
+          <!-- FAQ -->
+          <div class="faq" data-reveal>
+            <div class="faq-search">
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
+              <input type="search" id="faqSearch" placeholder="Search questions: timings, parking, Shivaratri…" aria-label="Search frequently asked questions" autocomplete="off">
+              <span class="faq-count" id="faqCount" aria-live="polite"></span>
+            </div>
+            <div class="chips" role="group" aria-label="Filter questions by topic">
+              <button type="button" class="chip is-active" data-faq-cat="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-faq-cat="visit" aria-pressed="false">Visiting</button>
+              <button type="button" class="chip" data-faq-cat="rituals" aria-pressed="false">Rituals</button>
+              <button type="button" class="chip" data-faq-cat="seva" aria-pressed="false">Pooja &amp; Seva</button>
+              <button type="button" class="chip" data-faq-cat="festivals" aria-pressed="false">Festivals</button>
+              <button type="button" class="chip" data-faq-cat="facilities" aria-pressed="false">Facilities</button>
+              <button type="button" class="chip" data-faq-cat="online" aria-pressed="false">Contact &amp; Online</button>
+            </div>
+            <div class="faq-list" id="faqList">
+              <details class="faq-item" data-cat="visit">
+                <summary>What are the temple darshan timings?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Darshan opens with Mangala Alati at 4:30 AM. The doors close for Pahada (rest) from 1:00 to 4:00 PM, reopen in the evening for Sandhya Aarti at 6:30 PM, and close after Shayan Aarti around 10:00 PM. The live status at the top of this page always shows whether the temple is open right now.</p>
+              </details>
+              <details class="faq-item" data-cat="visit">
+                <summary>Is there an entry fee?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>No. Darshan is free for all devotees. Offerings for specific poojas and sevas are confirmed by the temple office.</p>
+              </details>
+              <details class="faq-item" data-cat="visit">
+                <summary>What is the best time to visit?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Early morning, right after Mangala Alati, and the evening Sandhya Aarti are the most peaceful and devotional times. Festival days such as Maha Shivaratri and Bada Osha are very crowded, so plan extra time.</p>
+              </details>
+              <details class="faq-item" data-cat="visit">
+                <summary>Is there a dress code?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>There is no strict dress code, but modest, traditional clothing is appreciated. Footwear is removed before entering the temple premises.</p>
+              </details>
+              <details class="faq-item" data-cat="visit">
+                <summary>How do I reach the temple?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>The temple is in Gurujanga, near Khordha town. The nearest railway station is Khordha Road (Jatni), about 10 km away, and Bhubaneswar airport is about 30 km away. See the How to reach section, or tap Get Directions for live navigation.</p>
+              </details>
+              <details class="faq-item" data-cat="rituals">
+                <summary>Can devotees attend all the rituals?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Most rituals are open to the public: Mangala Alati, Dwarapuja and Mahasnana, Balabhoga, Rudra Abhisheka and Sandhya Aarti. Raja Bhoga and Shayan Aarti are performed by the clergy only. Each ritual has a Details button with its meaning and tips.</p>
+              </details>
+              <details class="faq-item" data-cat="rituals">
+                <summary>What is the Patala Phita Shivalinga?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>The Shivalinga at Dhabaleswara is believed to have emerged from the earth (Patala Phita) rather than being installed by hand, which makes it especially sacred to devotees. Read the legend of the White Lord in the Temple section.</p>
+              </details>
+              <details class="faq-item" data-cat="seva">
+                <summary>How do I book a pooja or seva?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Use the Request a Seva form: choose a seva, a date and an open time slot. The temple office will call or email you to confirm, with a reference number and offering details.</p>
+              </details>
+              <details class="faq-item" data-cat="seva">
+                <summary>Can I request a pooja if I cannot visit in person?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Yes. Choose Archana and add the names and gotra for the sankalpa. The office will tell you how the prasad can be shared.</p>
+              </details>
+              <details class="faq-item" data-cat="seva">
+                <summary>How can I donate to the temple?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Donations for temple activities and maintenance are accepted through the official temple website, linked in Devotee Services. You can also offer at the temple counter in person.</p>
+              </details>
+              <details class="faq-item" data-cat="festivals">
+                <summary>When is Maha Shivaratri celebrated?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Maha Shivaratri falls on the 14th night of the dark fortnight of Phalguna (February or March). The temple holds the Jagrata vigil, the Bedha Parikrama and the lifting of the Maha Deepa at midnight. See the Shivaratri night section for the full timeline.</p>
+              </details>
+              <details class="faq-item" data-cat="festivals">
+                <summary>What is Bada Osha?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Bada Osha is the temple's grand festival in the month of Kartika, with special offerings, the famous Gaja Bhoga prasad and the night-long gathering of devotees.</p>
+              </details>
+              <details class="faq-item" data-cat="festivals">
+                <summary>Do timings change on festival days?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Yes. Festival schedules replace the daily routine, and darshan may continue through the night. Please contact the helpdesk before planning a festival visit.</p>
+              </details>
+              <details class="faq-item" data-cat="facilities">
+                <summary>Can elderly or differently-abled devotees visit?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Yes. Please call the helpdesk before your visit so volunteers can help with entry and the darshan queue, especially on crowded days.</p>
+              </details>
+              <details class="faq-item" data-cat="facilities">
+                <summary>Is photography allowed? Can I bring a camera?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Cameras and phones are welcome, and photography of the temple exterior is fine. Please ask the temple staff before taking photographs inside the sanctum.</p>
+              </details>
+              <details class="faq-item" data-cat="facilities">
+                <summary>Is parking available?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Please call the helpdesk for current parking arrangements near the temple. On festival days, follow the instructions of volunteers and local police.</p>
+              </details>
+              <details class="faq-item" data-cat="online">
+                <summary>How do I contact the temple office?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Call or WhatsApp +91 93372 87145 between 6:00 AM and 9:00 PM IST, email support@dhabaleswaramandir.in, or send an enquiry with the form. Every enquiry receives a reference number.</p>
+              </details>
+              <details class="faq-item" data-cat="online">
+                <summary>Does this website work offline?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
+                <p>Yes. After your first visit, the page, timings and photos are saved on your device, so you can check ritual timings even with a weak signal at the temple. You can also install it as an app from your browser menu.</p>
+              </details>
+            </div>
+            <div class="faq-empty" id="faqEmpty" hidden>
+              <iconify-icon icon="lucide:message-circle-question"></iconify-icon>
+              <p>No answer matches <strong id="faqEmptyTerm"></strong> yet.</p>
+              <div class="faq-empty-actions">
+                <button type="button" class="button button-gold" data-open-chat data-chat-ask>Ask Seva Sahayak</button>
+                <a href="#contact" class="button button-glass-dark" id="faqAskOffice">Ask the temple office</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- side: accessibility + quick links -->
+          <aside class="help-side">
+            <div class="help-panel" data-reveal aria-labelledby="a11yTitle">
+              <h3 id="a11yTitle"><iconify-icon icon="lucide:accessibility"></iconify-icon> Accessibility</h3>
+              <p>Adjust the website to read comfortably. Your choice is remembered on this device.</p>
+              <div class="a11y-row">
+                <span>Text size</span>
+                <div class="segmented" role="group" aria-label="Text size">
+                  <button type="button" data-a11y-size="" aria-pressed="true">A</button>
+                  <button type="button" data-a11y-size="lg" aria-pressed="false" style="font-size:1.12em">A</button>
+                  <button type="button" data-a11y-size="xl" aria-pressed="false" style="font-size:1.25em">A</button>
+                </div>
+              </div>
+              <label class="switch"><input type="checkbox" data-a11y-toggle="contrast"><span class="switch-ui" aria-hidden="true"></span> High contrast</label>
+              <label class="switch"><input type="checkbox" data-a11y-toggle="motion"><span class="switch-ui" aria-hidden="true"></span> Reduce motion and effects</label>
+              <label class="switch"><input type="checkbox" data-a11y-toggle="links"><span class="switch-ui" aria-hidden="true"></span> Underline links</label>
+              <button type="button" class="text-link" id="a11yReset">Reset to default <iconify-icon icon="lucide:rotate-ccw"></iconify-icon></button>
+            </div>
+
+            <div class="help-panel" data-reveal>
+              <h3><iconify-icon icon="lucide:life-buoy"></iconify-icon> Quick help</h3>
+              <ul class="quick-links">
+                <li><a href="#rituals"><iconify-icon icon="lucide:clock"></iconify-icon> Today's ritual timings</a></li>
+                <li><a href="#seva"><iconify-icon icon="lucide:flame"></iconify-icon> Request a pooja or seva</a></li>
+                <li><a href="#visit"><iconify-icon icon="lucide:navigation"></iconify-icon> Directions &amp; how to reach</a></li>
+                <li><a href="#festivals"><iconify-icon icon="lucide:calendar-heart"></iconify-icon> Festival calendar</a></li>
+                <li><a href="#contact"><iconify-icon icon="lucide:mail"></iconify-icon> Send an enquiry</a></li>
+                <li><a href="#connect"><iconify-icon icon="lucide:siren"></iconify-icon> Emergency numbers &amp; WhatsApp QR</a></li>
+                <li><button type="button" data-open-helpdesk><iconify-icon icon="lucide:headset"></iconify-icon> Helpdesk &amp; social channels</button></li>
+                <li><button type="button" id="installApp" hidden><iconify-icon icon="lucide:download"></iconify-icon> Install as an app</button></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CONTACT, SOCIAL & EMERGENCY ============ -->
+    <section class="section connect" id="connect" aria-labelledby="connectTitle">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-line"></span> Stay Connected <span class="eyebrow-line"></span></span>
+          <h2 class="section-title" id="connectTitle">Contact &amp; <em>Emergency</em></h2>
+          <p class="section-description">One place for every way to reach the temple, follow its daily darshan online, and get urgent help during your visit.</p>
+        </div>
+
+        <div class="connect-grid">
+          <!-- direct contact -->
+          <div class="connect-card" data-reveal>
+            <h3><iconify-icon icon="lucide:headset"></iconify-icon> Temple office</h3>
+            <a class="connect-row whatsapp" href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer">
+              <span class="connect-icon"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></span>
+              <span><strong>WhatsApp chat</strong><small>+91 93372 87145 · tap to start chatting</small></span>
+              <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
+            </a>
+            <a class="connect-row" href="tel:+919337287145">
+              <span class="connect-icon"><iconify-icon icon="lucide:phone-call"></iconify-icon></span>
+              <span><strong>Support phone</strong><small>+91 93372 87145 · 6:00 AM – 9:00 PM IST</small></span>
+              <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
+            </a>
+            <a class="connect-row" href="mailto:support@dhabaleswaramandir.in?subject=Enquiry%20-%20Baba%20Dhabaleswara%20Mandira">
+              <span class="connect-icon"><iconify-icon icon="lucide:mail"></iconify-icon></span>
+              <span><strong>Email</strong><small>support@dhabaleswaramandir.in</small></span>
+              <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
+            </a>
+            <button type="button" class="connect-row copy-row" data-copy="support@dhabaleswaramandir.in">
+              <span class="connect-icon"><iconify-icon icon="lucide:copy"></iconify-icon></span>
+              <span><strong>Copy email address</strong><small>For use in any mail app</small></span>
+            </button>
+
+            <h3 class="connect-sub"><iconify-icon icon="lucide:share-2"></iconify-icon> Follow the temple</h3>
+            <div class="social-big">
+              <a href="https://www.facebook.com/profile.php?id=61591206370148" target="_blank" rel="noopener noreferrer" class="social-tile fb"><iconify-icon icon="akar-icons:facebook-fill"></iconify-icon><span>Facebook</span></a>
+              <a href="https://x.com/Dhabaleswara_in" target="_blank" rel="noopener noreferrer" class="social-tile x"><iconify-icon icon="bxl:twitter-x"></iconify-icon><span>X (Twitter)</span></a>
+              <a href="https://www.youtube.com/@BabaDhabaleswaraTemple" target="_blank" rel="noopener noreferrer" class="social-tile yt"><iconify-icon icon="akar-icons:youtube-fill"></iconify-icon><span>YouTube</span></a>
+              <a href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" class="social-tile wa"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon><span>WhatsApp</span></a>
+            </div>
+          </div>
+
+          <!-- emergency -->
+          <div class="connect-card emergency" data-reveal>
+            <h3><iconify-icon icon="lucide:siren"></iconify-icon> Emergency help</h3>
+            <p class="emergency-note">In an emergency at or near the temple, call these free numbers first, then inform the temple office.</p>
+            <div class="sos-grid">
+              <a href="tel:112" class="sos"><strong>112</strong><span>All emergencies</span></a>
+              <a href="tel:108" class="sos"><strong>108</strong><span>Ambulance</span></a>
+              <a href="tel:100" class="sos"><strong>100</strong><span>Police</span></a>
+              <a href="tel:101" class="sos"><strong>101</strong><span>Fire</span></a>
+              <a href="tel:181" class="sos"><strong>181</strong><span>Women helpline</span></a>
+              <a href="tel:1098" class="sos"><strong>1098</strong><span>Child helpline</span></a>
+            </div>
+            <a class="connect-row" href="https://www.google.com/maps/search/hospital/@20.196109,85.620378,14z" target="_blank" rel="noopener noreferrer">
+              <span class="connect-icon"><iconify-icon icon="lucide:hospital"></iconify-icon></span>
+              <span><strong>Nearest hospitals</strong><small>Open a map of hospitals around the temple</small></span>
+              <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
+            </a>
+            <a class="connect-row" href="tel:+919337287145">
+              <span class="connect-icon"><iconify-icon icon="lucide:users"></iconify-icon></span>
+              <span><strong>Lost &amp; found, missing person</strong><small>Tell temple staff or call +91 93372 87145</small></span>
+              <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
+            </a>
+          </div>
+
+          <!-- QR -->
+          <div class="connect-card qr-card" data-reveal>
+            <h3><iconify-icon icon="lucide:qr-code"></iconify-icon> Scan to chat</h3>
+            <p>Scan with your phone camera to open a WhatsApp chat with the temple office.</p>
+            <figure class="qr-frame">
+              <img src="images/qr-whatsapp.svg" alt="QR code that opens a WhatsApp chat with the temple office at +91 93372 87145" width="220" height="220">
+              <span class="qr-badge" aria-hidden="true"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></span>
+            </figure>
+            <a href="images/qr-whatsapp.svg" download="dhabaleswara-whatsapp-qr.svg" class="button button-glass-dark qr-download"><iconify-icon icon="lucide:download"></iconify-icon> Download QR</a>
+            <small class="qr-hint">Print it for the temple notice board or share it with family.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DIALOGS ============ -->
+  <dialog class="modal helpdesk-modal" id="helpdeskModal" aria-labelledby="helpdeskModalTitle">
+    <div class="modal-header">
+      <div>
+        <span class="modal-label">Support Desk</span>
+        <h2 id="helpdeskModalTitle">Temple Helpdesk</h2>
+        <p>We are here to help you plan your visit.</p>
+      </div>
+      <button type="button" class="icon-button" data-close-modal aria-label="Close helpdesk"><iconify-icon icon="lucide:x"></iconify-icon></button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-card">
+        <div class="modal-card-icon"><iconify-icon icon="lucide:headset"></iconify-icon></div>
+        <h3>Support Hotline</h3>
+        <dl class="support-details">
+          <div><dt>Phone</dt><dd><a href="tel:+919337287145">+91 93372 87145</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:support@dhabaleswaramandir.in">support@dhabaleswaramandir.in</a></dd></div>
+          <div><dt>Hours</dt><dd>6:00 AM – 9:00 PM (IST)</dd></div>
+        </dl>
+      </div>
+      <div class="modal-card">
+        <div class="modal-card-icon"><iconify-icon icon="lucide:share-2"></iconify-icon></div>
+        <h3>Follow Us</h3>
+        <p>Daily rituals, events, festivals and live webcasts.</p>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@BabaDhabaleswaraTemple" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><iconify-icon icon="akar-icons:youtube-fill"></iconify-icon></a>
+          <a href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></a>
+          <a href="https://x.com/Dhabaleswara_in" class="social-link" aria-label="X" target="_blank" rel="noopener noreferrer"><iconify-icon icon="bxl:twitter-x"></iconify-icon></a>
+          <a href="https://www.facebook.com/profile.php?id=61591206370148" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><iconify-icon icon="akar-icons:facebook-fill"></iconify-icon></a>
+        </div>
+        <a href="#contact" class="text-link" data-close-modal>Send an enquiry <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span><iconify-icon icon="lucide:flower-2"></iconify-icon> Har Har Mahadev</span>
+      <button type="button" class="button button-glass" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Ritual / festival detail dialog (filled from data.js) -->
+  <dialog class="modal detail-modal" id="detailModal" aria-labelledby="detailTitle">
+    <div class="detail-hero" id="detailHero"></div>
+    <div class="modal-header">
+      <div>
+        <span class="modal-label" id="detailKicker"></span>
+        <h2 id="detailTitle"></h2>
+        <p id="detailMeta" class="detail-meta"></p>
+      </div>
+      <button type="button" class="icon-button" data-close-modal aria-label="Close details"><iconify-icon icon="lucide:x"></iconify-icon></button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <span><iconify-icon icon="lucide:flower-2"></iconify-icon> Har Har Mahadev</span>
+      <div class="detail-actions" id="detailActions"></div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button type="button" class="icon-button lightbox-close" data-close-modal aria-label="Close image viewer"><iconify-icon icon="lucide:x"></iconify-icon></button>
+    <button type="button" class="icon-button lightbox-nav prev" id="lightboxPrev" aria-label="Previous image"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
+    <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <button type="button" class="icon-button lightbox-nav next" id="lightboxNext" aria-label="Next image"><iconify-icon icon="lucide:chevron-right"></iconify-icon></button>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-mantra-big" aria-hidden="true" lang="sa">ॐ नमः शिवाय</div>
+    <div class="container footer-main">
+      <div class="footer-brand-column">
+        <a href="#home" class="brand">
+          <img src="images/logo-96.png" alt="" class="brand-logo" width="44" height="44" loading="lazy">
+          <span class="brand-text"><strong>Baba Dhabaleswara Mandira</strong><span>Gurujanga · Khordha · Odisha</span></span>
+        </a>
+        <p>A historic shrine of Lord Shiva, home to a rare Patala Phita Shivalinga and over two centuries of devotion.</p>
+        <div class="footer-social" aria-label="Temple social media">
+          <a href="https://www.facebook.com/profile.php?id=61591206370148" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><iconify-icon icon="akar-icons:facebook-fill"></iconify-icon></a>
+          <a href="https://x.com/Dhabaleswara_in" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><iconify-icon icon="bxl:twitter-x"></iconify-icon></a>
+          <a href="https://www.youtube.com/@BabaDhabaleswaraTemple" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><iconify-icon icon="akar-icons:youtube-fill"></iconify-icon></a>
+          <a href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></a>
+        </div>
+        <ul class="footer-contact">
+          <li><iconify-icon icon="lucide:phone"></iconify-icon> <a href="tel:+919337287145">+91 93372 87145</a></li>
+          <li><iconify-icon icon="lucide:mail"></iconify-icon> <a href="mailto:support@dhabaleswaramandir.in">support@dhabaleswaramandir.in</a></li>
+          <li><iconify-icon icon="lucide:siren"></iconify-icon> Emergency: <a href="tel:112">112</a> · Ambulance <a href="tel:108">108</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="#about">Our Temple</a>
+        <a href="#legend">The Legend</a>
+        <a href="#rituals">Daily Rituals</a>
+        <a href="#shivaratri">Maha Shivaratri</a>
+        <a href="#festivals">Festivals</a>
+      </div>
+      <div class="footer-column">
+        <h3>Devotees</h3>
+        <a href="#services">Pooja &amp; Prasad</a>
+        <a href="#prayer">Offer a Prayer</a>
+        <a href="#media">Gallery</a>
+        <a href="#seva">Request a Seva</a>
+        <a href="#help">Help &amp; FAQ</a>
+        <a href="#connect">Contact &amp; Emergency</a>
+      </div>
+      <div class="footer-column">
+        <h3>Visit Us</h3>
+        <p><iconify-icon icon="lucide:map-pin"></iconify-icon> Gurujanga, Khordha, Odisha, India</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.196109,85.620378" target="_blank" rel="noopener noreferrer">Get directions <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="https://www.google.com/maps?cid=9658815215708587864" target="_blank" rel="noopener noreferrer">Open in Google Maps <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="https://www.dhabaleswarmandira.com/" target="_blank" rel="noopener noreferrer">Official Website <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="currentYear">2026</span> Dhabaleswara Mandir. All rights reserved.</p>
+        <a href="#top" data-to-top>Back to top <iconify-icon icon="lucide:arrow-up"></iconify-icon></a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><circle id="toTopRing" cx="24" cy="24" r="21" /></svg>
+    <iconify-icon icon="lucide:arrow-up"></iconify-icon>
+  </button>
+
+  <a class="wa-fab" href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" aria-label="Chat with the temple on WhatsApp">
+    <iconify-icon icon="ic:baseline-whatsapp"></iconify-icon><span>WhatsApp</span>
+  </a>
+
+  <!-- ============ SEVA SAHAYAK: temple assistant (rule-based, works offline) ============ -->
+  <button type="button" class="chat-fab" id="chatFab" aria-controls="chatPanel" aria-expanded="false" aria-label="Open the temple assistant">
+    <iconify-icon icon="lucide:message-circle-heart" class="chat-fab-open"></iconify-icon>
+    <iconify-icon icon="lucide:x" class="chat-fab-close"></iconify-icon>
+    <span class="chat-fab-badge" id="chatBadge" aria-hidden="true">1</span>
+  </button>
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+    <header class="chat-header">
+      <img src="images/logo-96.png" alt="" width="40" height="40">
+      <div><strong id="chatTitle">Seva Sahayak</strong><small><span class="live-dot" aria-hidden="true"></span> Temple assistant · replies instantly</small></div>
+      <button type="button" class="icon-button" id="chatClose" aria-label="Close the assistant"><iconify-icon icon="lucide:minus"></iconify-icon></button>
+    </header>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+    <form class="chat-input" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Ask about timings, sevas, festivals…" aria-label="Your question" maxlength="300">
+      <button type="submit" class="icon-button" aria-label="Send"><iconify-icon icon="lucide:send-horizontal"></iconify-icon></button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
