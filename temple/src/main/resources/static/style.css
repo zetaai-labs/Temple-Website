@@ -1559,3 +1559,5 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .lightbox[open]::backdrop { background: rgba(5, 3, 2, .88); }
 .lightbox { touch-action: pan-y; }
 .lightbox[open] { animation: none; } /* the photo itself animates from its card */
+.footer-bottom-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.footer-bottom-links a { display: inline-flex; align-items: center; gap: 6px; }
