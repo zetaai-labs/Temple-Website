@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,8 @@ import org.springframework.stereotype.Component;
 public class RateLimitFilter implements Filter {
     private static final long WINDOW_MS = 10 * 60 * 1000L;
     private final ConcurrentHashMap<String, Deque<Long>> hits = new ConcurrentHashMap<>();
+    // Without eviction every distinct IP stayed in the map forever (unbounded memory growth).
+    private final AtomicLong lastSweep = new AtomicLong(System.currentTimeMillis());
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
@@ -37,6 +40,7 @@ public class RateLimitFilter implements Filter {
 
     private boolean allow(String key, int limit) {
         long now = System.currentTimeMillis();
+        sweep(now);
         Deque<Long> q = hits.computeIfAbsent(key, k -> new ArrayDeque<>());
         synchronized (q) {
             while (!q.isEmpty() && now - q.peekFirst() > WINDOW_MS) q.pollFirst();
@@ -44,5 +48,17 @@ public class RateLimitFilter implements Filter {
             q.addLast(now);
             return true;
         }
+    }
+
+    /** Drops idle keys at most once per window, so the map only holds recently active clients. */
+    private void sweep(long now) {
+        long last = lastSweep.get();
+        if (now - last < WINDOW_MS || !lastSweep.compareAndSet(last, now)) return;
+        hits.entrySet().removeIf(e -> {
+            Deque<Long> q = e.getValue();
+            synchronized (q) {
+                return q.isEmpty() || now - q.peekLast() > WINDOW_MS;
+            }
+        });
     }
 }

@@ -30,8 +30,12 @@ public class PublicApiController {
         e.setPhone(req.getPhone() == null ? null : req.getPhone().trim());
         e.setSubject(req.getSubject().trim());
         e.setMessage(req.getMessage().trim());
-        enquiries.save(e);
-        return ResponseEntity.ok(Map.of("message", "Thank you! Your enquiry has been received."));
+        Enquiry saved = enquiries.save(e);
+        // a short reference the devotee can quote when calling the helpdesk
+        String reference = saved.getId() == null ? "DM-NEW" : String.format("DM-%05d", saved.getId());
+        return ResponseEntity.ok(Map.of(
+                "message", "Thank you! Your request has been received.",
+                "reference", reference));
     }
 
     @GetMapping("/rituals")
