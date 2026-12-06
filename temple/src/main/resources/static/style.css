@@ -1470,7 +1470,7 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 /* ==================================================
    CONTACT, SOCIAL & EMERGENCY
 ================================================== */
-.connect-grid { display: grid; grid-template-columns: 1.15fr 1fr .8fr; gap: 20px; align-items: start; }
+.connect-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; max-width: 1040px; margin-inline: auto; }
 .connect-card { padding: clamp(22px, 3vw, 30px); border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-2); }
 .connect-card h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 14px; }
 .connect-card h3 iconify-icon { color: var(--gold); font-size: 22px; }
@@ -1497,19 +1497,6 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .social-tile.x:hover { background: #000; }
 .social-tile.yt:hover { background: #ff0000; }
 .social-tile.wa:hover { background: #1fa855; }
-
-.connect-card.emergency { border-color: color-mix(in srgb, var(--red) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--red) 10%, var(--bg-2)), var(--bg-2) 55%); }
-.connect-card.emergency h3 iconify-icon { color: var(--red); }
-.emergency-note { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-.sos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-.sos {
-  display: grid; gap: 2px; padding: 12px 10px; border-radius: 14px; text-align: center;
-  border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); background: color-mix(in srgb, var(--red) 8%, transparent);
-  transition: transform .25s var(--ease-out), background-color .25s;
-}
-.sos strong { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.35rem; color: var(--red); }
-.sos span { font-size: 12px; color: var(--muted); }
-.sos:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--red) 18%, transparent); }
 
 .qr-card { text-align: center; }
 .qr-card h3 { justify-content: center; }
@@ -1538,10 +1525,6 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .footer-contact iconify-icon { color: var(--gold); }
 .footer-contact a:hover { color: var(--gold); }
 
-@media (max-width: 1080px) {
-  .connect-grid { grid-template-columns: 1fr 1fr; }
-  .qr-card { grid-column: 1 / -1; }
-}
 @media (max-width: 640px) {
   .connect-grid { grid-template-columns: 1fr; }
   .social-big { grid-template-columns: repeat(2, 1fr); }
