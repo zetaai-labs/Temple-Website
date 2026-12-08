@@ -1476,7 +1476,7 @@
   }
   function contactActions(question) {
     return [
-      { label: "Call", href: "tel:+919337287145" },
+      { label: "Call", href: "tel:+916755123456" },
       { label: "WhatsApp", href: WHATSAPP },
       { label: "Send to temple office", run: () => { setChat(false); prefillEnquiry(question ? `Question: ${question}` : ""); } },
     ];
@@ -1544,7 +1544,7 @@
     if (/contact|phone|call|number|whatsapp|email|mail|human|person|talk|office|complain|support|staff/.test(t)) {
       const now = nowIST();
       const open = now >= 360 && now < 1260;
-      return [`The temple helpdesk is ${open ? "available now" : "closed now (opens at 6:00 AM IST)"}.\nPhone / WhatsApp: +91 93372 87145\nEmail: support@dhabaleswaramandir.in`, contactActions("")];
+      return [`The temple helpdesk is ${open ? "available now" : "closed now (opens at 6:00 AM IST)"}.\nPhone: +91 6755 123456\nWhatsApp: +91 93372 87145\nEmail: support@dhabaleswaramandir.in`, contactActions("")];
     }
 
     // fall back to the FAQ on this page

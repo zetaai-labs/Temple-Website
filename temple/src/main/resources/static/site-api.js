@@ -110,7 +110,7 @@
       .catch(function (err) {
         var text = err && err.name === "AbortError"
           ? "The server is taking too long to respond. Please try again in a moment."
-          : "Network error. Please check your connection and try again, or call +91 93372 87145.";
+          : "Network error. Please check your connection and try again, or call +91 6755 123456.";
         if (msg) { msg.textContent = text; msg.dataset.type = "error"; }
       })
       .then(function () {

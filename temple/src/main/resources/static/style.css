@@ -1545,3 +1545,28 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .lightbox-yt iframe { width: 100%; height: 100%; border: 0; display: block; }
 @media (prefers-reduced-motion: reduce) { .carousel-item.is-front .carousel-play { animation: none; } }
 :root[data-motion="reduce"] .carousel-item.is-front .carousel-play { animation: none; }
+
+/* ---------- English / Odia switch ---------- */
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--border-2); background: transparent; color: inherit; font: 600 14px/1 var(--font-body);
+  cursor: pointer; transition: background .25s, border-color .25s, transform .2s;
+}
+.lang-toggle:hover { background: rgba(255, 160, 60, .12); border-color: rgba(255, 160, 60, .5); }
+.lang-toggle:active { transform: scale(.96); }
+.lang-toggle iconify-icon { font-size: 17px; color: var(--accent); }
+.lang-toggle .lang-label { font-family: "Noto Sans Oriya", var(--font-body); }
+:root[data-lang="or"] .lang-toggle .lang-label { font-family: var(--font-body); }
+@media (max-width: 560px) { .lang-toggle { padding: 0 10px; } .lang-toggle iconify-icon { display: none; } }
+
+/* Odia text needs Odia fonts (the Latin fonts have no Odia letters) */
+:root[lang="or"] {
+  --font-display: "Noto Serif Oriya", "Cormorant Garamond", serif;
+  --font-body: "Noto Sans Oriya", "Manrope", system-ui, sans-serif;
+}
+:root[lang="or"] .hero-title { font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: 1.2; }
+:root[lang="or"] .section-title { line-height: 1.3; }
+/* Odia letters join into conjuncts: no extra letter-spacing, no faux italics */
+:root[lang="or"] body *:not([lang="sa"]):not([lang="sa"] *) { letter-spacing: normal !important; }
+:root[lang="or"] .section-title em, :root[lang="or"] .gold-text { font-style: normal; }
+:root[lang="or"] .eyebrow { font-size: 13px; }

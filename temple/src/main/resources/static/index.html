@@ -22,7 +22,7 @@
       "alternateName": "Dhabaleswar Mandir, Gurujanga",
       "description": "A historic shrine of Lord Shiva in Gurujanga, Khordha, Odisha, home to a rare Patala Phita Shivalinga.",
       "image": "images/temple-exterior.jpg",
-      "telephone": "+91-9337287145",
+      "telephone": "+91-6755-123456",
       "address": { "@type": "PostalAddress", "addressLocality": "Gurujanga, Khordha", "addressRegion": "Odisha", "addressCountry": "IN" },
       "geo": { "@type": "GeoCoordinates", "latitude": 20.196109, "longitude": 85.620378 },
       "hasMap": "https://www.google.com/maps?cid=9658815215708587864",
@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Noto+Serif+Oriya:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/temple-exterior.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="style.css">
@@ -65,6 +65,7 @@
   <script src="data.js" defer></script>
   <script src="site-api.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script type="module" src="hero3d.js"></script>
 </head>
 
@@ -108,6 +109,9 @@
       </nav>
 
       <div class="header-actions">
+        <button id="langToggle" class="lang-toggle" type="button" aria-pressed="false" aria-label="ଓଡ଼ିଆରେ ଦେଖନ୍ତୁ (Switch to Odia)">
+          <iconify-icon icon="lucide:languages" aria-hidden="true"></iconify-icon><span class="lang-label">ଓଡ଼ିଆ</span>
+        </button>
         <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to light theme">
           <iconify-icon id="themeIcon" icon="lucide:sun"></iconify-icon>
         </button>
@@ -506,12 +510,12 @@
           <article class="festival-card"><span class="festival-number">01</span><div class="festival-icon"><iconify-icon icon="lucide:moon-star"></iconify-icon></div><h3>Maha Shivaratri</h3><p>The Great Night of Shiva, celebrated with night-long prayers and rituals.</p></article>
           <article class="festival-card"><span class="festival-number">02</span><div class="festival-icon"><iconify-icon icon="lucide:flame"></iconify-icon></div><h3>Bada Osha</h3><p>The biggest festival of Dhabaleswar, famous for its grand fair and Gaja Bhoga.</p></article>
           <article class="festival-card"><span class="festival-number">03</span><div class="festival-icon"><iconify-icon icon="lucide:heart"></iconify-icon></div><h3>Sitalasasti</h3><p>The divine marriage of Lord Shiva and Goddess Parvati, celebrated with grand processions.</p></article>
-          <article class="festival-card"><span class="festival-number">04</span><div class="festival-icon"><iconify-icon icon="lucide:sun"></iconify-icon></div><h3>Makar Sankranti</h3><p>The Sun's transition, celebrated with holy dips and the Makar Chaula offering.</p></article>
-          <article class="festival-card"><span class="festival-number">05</span><div class="festival-icon"><iconify-icon icon="lucide:glass-water"></iconify-icon></div><h3>Pana Sankranti</h3><p>Odia New Year with cooling Pana, temple worship and prayers for a blessed year.</p></article>
-          <article class="festival-card"><span class="festival-number">06</span><div class="festival-icon"><iconify-icon icon="lucide:shell"></iconify-icon></div><h3>Naga Chaturthi</h3><p>Serpent worship with prayers for protection, fertility and family welfare.</p></article>
-          <article class="festival-card"><span class="festival-number">07</span><div class="festival-icon"><iconify-icon icon="lucide:moon"></iconify-icon></div><h3>Pausha Purnima</h3><p>The winter full moon, with special abhishek, alankara and charity.</p></article>
-          <article class="festival-card"><span class="festival-number">08</span><div class="festival-icon"><iconify-icon icon="lucide:palette"></iconify-icon></div><h3>Dola Purnima</h3><p>The festival of colours, celebrated with divine processions.</p></article>
-          <article class="festival-card"><span class="festival-number">09</span><div class="festival-icon"><iconify-icon icon="lucide:sailboat"></iconify-icon></div><h3>Kartika Purnima</h3><p>Boita Bandana, remembering the maritime glory of ancient Kalinga.</p></article>
+          <article class="festival-card"><span class="festival-number">04</span><div class="festival-icon"><iconify-icon icon="lucide:sun"></iconify-icon></div><h3>Makar Sankranti</h3><p>Celebrating the transition of the Sun with holy dips in the Mahanadi and special offerings.</p></article>
+          <article class="festival-card"><span class="festival-number">05</span><div class="festival-icon"><iconify-icon icon="lucide:glass-water"></iconify-icon></div><h3>Pana Sankranti</h3><p>Odisha New Year observed with cooling Pana, temple worship, and prayers for a blessed year.</p></article>
+          <article class="festival-card"><span class="festival-number">06</span><div class="festival-icon"><iconify-icon icon="lucide:shell"></iconify-icon></div><h3>Naga Chaturthi</h3><p>A sacred serpent worship festival observed with prayers for protection, fertility, and family welfare.</p></article>
+          <article class="festival-card"><span class="festival-number">07</span><div class="festival-icon"><iconify-icon icon="lucide:moon"></iconify-icon></div><h3>Pausha Purnima</h3><p>A significant lunar event in the month of Pausha with special abhishek and alankara.</p></article>
+          <article class="festival-card"><span class="festival-number">08</span><div class="festival-icon"><iconify-icon icon="lucide:palette"></iconify-icon></div><h3>Dola Purnima</h3><p>The festival of colors celebrated with divine processions and traditional fervor.</p></article>
+          <article class="festival-card"><span class="festival-number">09</span><div class="festival-icon"><iconify-icon icon="lucide:sailboat"></iconify-icon></div><h3>Kartika Purnima</h3><p>Sacred Boita Bandana celebrating the maritime glory of ancient Odisha.</p></article>
         </div>
 
         <div class="monthly" data-reveal>
@@ -868,7 +872,7 @@
 
           <ul class="contact-list">
             <li><span class="contact-icon"><iconify-icon icon="lucide:map-pin"></iconify-icon></span><div><strong>Temple Location</strong><p>Gurujanga, Khordha, Odisha, India</p></div></li>
-            <li><span class="contact-icon"><iconify-icon icon="lucide:phone"></iconify-icon></span><div><strong>Helpdesk</strong><a href="tel:+919337287145">+91 93372 87145</a></div></li>
+            <li><span class="contact-icon"><iconify-icon icon="lucide:phone"></iconify-icon></span><div><strong>Helpdesk</strong><a href="tel:+916755123456">+91 6755 123456</a></div></li>
             <li><span class="contact-icon"><iconify-icon icon="lucide:clock"></iconify-icon></span><div><strong>Support Hours</strong><p>6:00 AM – 9:00 PM (IST)</p></div></li>
           </ul>
         </div>
@@ -931,9 +935,9 @@
 
         <!-- support channels with live availability -->
         <div class="support-grid">
-          <a class="support-card" href="tel:+919337287145" data-reveal data-support-hours="6-21">
+          <a class="support-card" href="tel:+916755123456" data-reveal data-support-hours="6-21">
             <span class="support-icon"><iconify-icon icon="lucide:phone-call"></iconify-icon></span>
-            <strong>Call the helpdesk</strong><span>+91 93372 87145</span>
+            <strong>Call the helpdesk</strong><span>+91 6755 123456</span>
             <em class="availability" data-availability>Checking…</em>
           </a>
           <a class="support-card" href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" data-reveal data-support-hours="6-21">
@@ -1037,7 +1041,7 @@
               </details>
               <details class="faq-item" data-cat="online">
                 <summary>How do I contact the temple office?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
-                <p>Call or WhatsApp +91 93372 87145 between 6:00 AM and 9:00 PM IST, email support@dhabaleswaramandir.in, or send an enquiry with the form. Every enquiry receives a reference number.</p>
+                <p>Call +91 6755 123456 or WhatsApp +91 93372 87145 between 6:00 AM and 9:00 PM IST, email support@dhabaleswaramandir.in, or send an enquiry with the form. Every enquiry receives a reference number.</p>
               </details>
               <details class="faq-item" data-cat="online">
                 <summary>Does this website work offline?<iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon></summary>
@@ -1108,9 +1112,9 @@
               <span><strong>WhatsApp chat</strong><small>+91 93372 87145 · tap to start chatting</small></span>
               <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
             </a>
-            <a class="connect-row" href="tel:+919337287145">
+            <a class="connect-row" href="tel:+916755123456">
               <span class="connect-icon"><iconify-icon icon="lucide:phone-call"></iconify-icon></span>
-              <span><strong>Support phone</strong><small>+91 93372 87145 · 6:00 AM – 9:00 PM IST</small></span>
+              <span><strong>Support phone</strong><small>+91 6755 123456 · 6:00 AM – 9:00 PM IST</small></span>
               <iconify-icon icon="lucide:arrow-up-right" class="connect-go"></iconify-icon>
             </a>
             <a class="connect-row" href="mailto:support@dhabaleswaramandir.in?subject=Enquiry%20-%20Baba%20Dhabaleswara%20Mandira">
@@ -1163,7 +1167,7 @@
         <div class="modal-card-icon"><iconify-icon icon="lucide:headset"></iconify-icon></div>
         <h3>Support Hotline</h3>
         <dl class="support-details">
-          <div><dt>Phone</dt><dd><a href="tel:+919337287145">+91 93372 87145</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+916755123456">+91 6755 123456</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:support@dhabaleswaramandir.in">support@dhabaleswaramandir.in</a></dd></div>
           <div><dt>Hours</dt><dd>6:00 AM – 9:00 PM (IST)</dd></div>
         </dl>
@@ -1229,7 +1233,7 @@
           <a href="https://wa.me/919337287145?text=Namaskar%2C%20I%20have%20a%20question%20about%20Baba%20Dhabaleswara%20Mandira." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><iconify-icon icon="ic:baseline-whatsapp"></iconify-icon></a>
         </div>
         <ul class="footer-contact">
-          <li><iconify-icon icon="lucide:phone"></iconify-icon> <a href="tel:+919337287145">+91 93372 87145</a></li>
+          <li><iconify-icon icon="lucide:phone"></iconify-icon> <a href="tel:+916755123456">+91 6755 123456</a></li>
           <li><iconify-icon icon="lucide:mail"></iconify-icon> <a href="mailto:support@dhabaleswaramandir.in">support@dhabaleswaramandir.in</a></li>
         </ul>
       </div>
