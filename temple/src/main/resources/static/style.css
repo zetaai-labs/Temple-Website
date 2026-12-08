@@ -1561,11 +1561,12 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 
 /* Odia text needs Odia fonts (the Latin fonts have no Odia letters) */
 :root[lang="or"] {
-  --font-display: "Noto Serif Oriya", "Cormorant Garamond", serif;
+  --font-display: "Baloo Bhaina 2", "Noto Sans Oriya", sans-serif;
   --font-body: "Noto Sans Oriya", "Manrope", system-ui, sans-serif;
 }
-:root[lang="or"] .hero-title { font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: 1.2; }
-:root[lang="or"] .section-title { line-height: 1.3; }
+:root[lang="or"] .hero-title { font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: 1.38; }
+:root[lang="or"] .hero-title .line { padding-top: .08em; }
+:root[lang="or"] .section-title { line-height: 1.4; }
 /* Odia letters join into conjuncts: no extra letter-spacing, no faux italics */
 :root[lang="or"] body *:not([lang="sa"]):not([lang="sa"] *) { letter-spacing: normal !important; }
 :root[lang="or"] .section-title em, :root[lang="or"] .gold-text { font-style: normal; }
