@@ -1533,12 +1533,15 @@ body.chat-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .footer-bottom-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
 .footer-bottom-links a { display: inline-flex; align-items: center; gap: 6px; }
 
-/* ---------- Extra videos: portrait clip + YouTube facade ---------- */
-.video-frame--portrait video { object-fit: contain; }
-.yt-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
-.yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .3s, transform .6s; }
-.yt-facade:hover img, .yt-facade:focus-visible img { opacity: 1; transform: scale(1.04); }
-.yt-play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 14px; background: #e62117; color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .25s; }
-.yt-facade:hover .yt-play { transform: scale(1.1); }
-.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-.video-caption p a { color: var(--accent); font-weight: 600; }
+/* ---------- Videos inside the 3D carousel + lightbox ---------- */
+.carousel-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; color: #fff; background: rgba(255, 140, 40, .85); box-shadow: 0 0 0 8px rgba(255, 140, 40, .25), 0 10px 30px rgba(0, 0, 0, .5); pointer-events: none; transition: transform .3s; }
+.carousel-play.is-yt { width: 72px; height: 50px; border-radius: 14px; background: #e62117; box-shadow: 0 0 0 6px rgba(230, 33, 23, .25), 0 10px 30px rgba(0, 0, 0, .5); }
+.carousel-item.is-front .carousel-play { animation: playPulse 2.2s ease-in-out infinite; }
+@keyframes playPulse { 50% { transform: scale(1.12); } }
+.lightbox-stage { display: grid; place-items: center; will-change: transform; transform-origin: center; }
+.lightbox-stage [hidden] { display: none !important; }
+.lightbox video { max-height: 80svh; max-width: 90vw; width: auto; border-radius: var(--radius); background: #000; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); }
+.lightbox-yt { width: min(1000px, 90vw, calc(80svh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000 center / cover no-repeat; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); }
+.lightbox-yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (prefers-reduced-motion: reduce) { .carousel-item.is-front .carousel-play { animation: none; } }
+:root[data-motion="reduce"] .carousel-item.is-front .carousel-play { animation: none; }

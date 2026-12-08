@@ -657,7 +657,7 @@
           <div>
             <span class="eyebrow"><span class="eyebrow-line"></span> Divine Visuals</span>
             <h2 class="section-title" id="mediaTitle">Moments of <em>Divinity</em></h2>
-            <p class="section-description">Drag or swipe the ring of photographs. Tap a photo to open it.</p>
+            <p class="section-description">Drag or swipe the ring of photos and videos. Tap one to open it.</p>
           </div>
           <div class="carousel-controls">
             <button type="button" class="icon-button" id="carouselPrev" aria-label="Previous photo"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
@@ -676,6 +676,8 @@
           <button type="button" class="carousel-item" data-lightbox data-src="images/shivalinga-offerings.jpg" data-caption="Divine Morning"><img src="images/shivalinga-offerings.jpg" alt="Shivalinga with flower offerings" loading="lazy"><span>Divine Morning</span></button>
           <button type="button" class="carousel-item" data-lightbox data-src="images/festival-palanquin.jpg" data-caption="Festival Palanquin"><img src="images/festival-palanquin.jpg" alt="Decorated festival palanquin" loading="lazy"><span>Festival Palanquin</span></button>
           <button type="button" class="carousel-item" data-lightbox data-src="images/temple-bedha-gate.jpg" data-caption="Temple Bedha Gate"><img src="images/temple-bedha-gate.jpg" alt="Carved arch of the temple bedha" loading="lazy"><span>Bedha Gate</span></button>
+          <button type="button" class="carousel-item is-video" data-lightbox data-type="video" data-src="videos/temple-ritual.mp4" data-poster="images/temple-ritual-poster.jpg" data-caption="Night Ritual at the Sanctum"><img src="images/temple-ritual-poster.jpg" alt="Priests offering aarti at the sanctum" loading="lazy"><i class="carousel-play" aria-hidden="true"><iconify-icon icon="lucide:play"></iconify-icon></i><span>Night Ritual · Video</span></button>
+          <button type="button" class="carousel-item is-video" data-lightbox data-type="youtube" data-src="Kf41fpOAMkQ" data-caption="Kanak News: Dhabaleswar Temple, Khordha"><img src="https://i.ytimg.com/vi/Kf41fpOAMkQ/hqdefault.jpg" alt="Kanak News feature on Dhabaleswar Temple" loading="lazy"><i class="carousel-play is-yt" aria-hidden="true"><iconify-icon icon="lucide:play"></iconify-icon></i><span>In the News · YouTube</span></button>
         </div>
       </div>
 
@@ -700,14 +702,6 @@
           <article class="video-card" data-reveal>
             <div class="video-frame"><video controls preload="none" playsinline poster="images/temple-bedha-gate.jpg"><source src="https://www.dhabaleswarmandira.com/assets/bedhav-BQ3lrquV.mp4" type="video/mp4"></video></div>
             <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Temple Bedha</h3><p>Around the temple boundary.</p></div></div>
-          </article>
-          <article class="video-card" data-reveal>
-            <div class="video-frame video-frame--portrait"><video controls preload="none" playsinline poster="images/temple-ritual-poster.jpg"><source src="videos/temple-ritual.mp4" type="video/mp4"></video></div>
-            <div class="video-caption"><iconify-icon icon="lucide:play-circle"></iconify-icon><div><h3>Night Ritual</h3><p>Priests offering aarti at the sanctum.</p></div></div>
-          </article>
-          <article class="video-card" data-reveal>
-            <div class="video-frame"><button type="button" class="yt-facade" data-yt="Kf41fpOAMkQ" aria-label="Play video: Dhabaleswar Temple, Khordha (Kanak News)"><img src="https://i.ytimg.com/vi/Kf41fpOAMkQ/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><iconify-icon icon="lucide:play"></iconify-icon></span></button></div>
-            <div class="video-caption"><iconify-icon icon="lucide:youtube"></iconify-icon><div><h3>In the News</h3><p>Kanak News feature: devotees believe their wishes come true here. <a href="https://youtu.be/Kf41fpOAMkQ" target="_blank" rel="noopener">Watch on YouTube</a></p></div></div>
           </article>
         </div>
       </div>
@@ -1211,10 +1205,10 @@
     </div>
   </dialog>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
     <button type="button" class="icon-button lightbox-close" data-close-modal aria-label="Close image viewer"><iconify-icon icon="lucide:x"></iconify-icon></button>
     <button type="button" class="icon-button lightbox-nav prev" id="lightboxPrev" aria-label="Previous image"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
-    <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <figure><div class="lightbox-stage" id="lightboxStage"><img id="lightboxImg" alt=""><video id="lightboxVideo" controls playsinline preload="metadata" hidden></video><div class="lightbox-yt" id="lightboxYt" hidden></div></div><figcaption id="lightboxCaption"></figcaption></figure>
     <button type="button" class="icon-button lightbox-nav next" id="lightboxNext" aria-label="Next image"><iconify-icon icon="lucide:chevron-right"></iconify-icon></button>
   </dialog>
 

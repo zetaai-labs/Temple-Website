@@ -578,6 +578,9 @@
   // and shrinks back into its card when closed (FLIP animation with the Web Animations API).
   const lightbox = $("#lightbox");
   const lbImg = $("#lightboxImg");
+  const lbVideo = $("#lightboxVideo");
+  const lbYt = $("#lightboxYt");
+  const lbStage = $("#lightboxStage") || lbImg; // the element that zooms / slides
   const lbCap = $("#lightboxCaption");
   const lbItems = $$("[data-lightbox]");
   const EASE = "cubic-bezier(.16, 1, .3, 1)";
@@ -586,18 +589,55 @@
   let lbBusy = false;
 
   const thumbOf = (i) => lbItems[i]?.querySelector("img") || lbItems[i];
+  // stop whatever video is showing (local file or YouTube)
+  function stopLightboxMedia() {
+    if (lbVideo && lbVideo.getAttribute("src")) { lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); }
+    if (lbYt) lbYt.replaceChildren();
+  }
+  // start the current video once the zoom animation has finished
+  function playLightboxMedia() {
+    const item = lbItems[lbIndex];
+    if (item?.dataset.type === "video") lbVideo.play().catch(() => {});
+    if (item?.dataset.type === "youtube" && !lbYt.firstChild) {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.dataset.src) + "?autoplay=1&rel=0";
+      f.title = item.dataset.caption || "YouTube video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      lbYt.append(f);
+    }
+  }
   function setLightboxContent(i) {
+    stopLightboxMedia();
     lbIndex = (i + lbItems.length) % lbItems.length;
     const item = lbItems[lbIndex];
-    lbImg.src = item.dataset.src;
-    lbImg.alt = item.querySelector("img")?.alt || "";
+    const type = item.dataset.type || "image";
     lbCap.textContent = item.dataset.caption || "";
     lbCap.dataset.count = `${lbIndex + 1} / ${lbItems.length}`;
+    lbImg.hidden = type !== "image";
+    if (lbVideo) lbVideo.hidden = type !== "video";
+    if (lbYt) {
+      lbYt.hidden = type !== "youtube";
+      // YouTube shows its thumbnail until the player is attached after the zoom
+      lbYt.style.backgroundImage = type === "youtube" ? `url("${item.querySelector("img")?.src || ""}")` : "";
+    }
+    if (type === "video") {
+      lbVideo.poster = item.dataset.poster || "";
+      lbVideo.src = item.dataset.src;
+      // wait for the real size so the zoom lands in the right place
+      return new Promise((done) => {
+        lbVideo.addEventListener("loadedmetadata", done, { once: true });
+        setTimeout(done, 1500);
+      });
+    }
+    if (type === "youtube") return Promise.resolve();
+    lbImg.src = item.dataset.src;
+    lbImg.alt = item.querySelector("img")?.alt || "";
     return lbImg.decode ? lbImg.decode().catch(() => {}) : Promise.resolve();
   }
   // transform that maps the big image's box onto the thumbnail's box
   function flipFrom(thumb) {
-    const to = lbImg.getBoundingClientRect();
+    const to = lbStage.getBoundingClientRect();
     const from = thumb.getBoundingClientRect();
     if (!to.width || !from.width) return null;
     return `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${from.width / to.width}, ${from.height / to.height})`;
@@ -618,7 +658,7 @@
       const start = flipFrom(thumbOf(lbIndex));
       const anims = [];
       if (start) {
-        anims.push(lbImg.animate(
+        anims.push(lbStage.animate(
           [{ transform: start, borderRadius: "28px", filter: "brightness(.85)" }, { transform: "none", borderRadius: "20px", filter: "none" }],
           { duration: 720, easing: EASE }
         ));
@@ -629,23 +669,25 @@
       await Promise.all(anims.map((x) => x.finished.catch(() => {})));
     }
     lbBusy = false;
+    playLightboxMedia();
   }
 
   async function stepLightbox(dir) {
     if (lbBusy || !lightbox?.open) return;
     lbBusy = true;
     if (!reduceMotion) {
-      await lbImg.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 90}px) scale(.94) rotateY(${dir * 12}deg)`, opacity: 0 }],
+      await lbStage.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 90}px) scale(.94) rotateY(${dir * 12}deg)`, opacity: 0 }],
         { duration: 240, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
     }
     await setLightboxContent(lbIndex + dir);
-    lbImg.getAnimations().forEach((x) => x.cancel());
+    lbStage.getAnimations().forEach((x) => x.cancel());
     if (!reduceMotion) {
       lbCap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
-      await lbImg.animate([{ transform: `translateX(${dir * 90}px) scale(.94) rotateY(${-dir * 12}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+      await lbStage.animate([{ transform: `translateX(${dir * 90}px) scale(.94) rotateY(${-dir * 12}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }],
         { duration: 480, easing: EASE }).finished.catch(() => {});
     }
     lbBusy = false;
+    playLightboxMedia();
   }
 
   async function closeLightbox() {
@@ -658,11 +700,12 @@
         ? [{ transform: "none", opacity: 1 }, { transform: end, opacity: 1, borderRadius: "28px" }]
         : [{ transform: "none", opacity: 1 }, { transform: "scale(.85)", opacity: 0 }];
       lbCap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
-      await lbImg.animate(frames, { duration: end ? 520 : 320, easing: end ? EASE : "ease-in", fill: "forwards" }).finished.catch(() => {});
+      await lbStage.animate(frames, { duration: end ? 520 : 320, easing: end ? EASE : "ease-in", fill: "forwards" }).finished.catch(() => {});
     }
+    stopLightboxMedia();
     lightbox.close();
     lightbox.classList.remove("is-closing");
-    lbImg.getAnimations().forEach((x) => x.cancel());
+    lbStage.getAnimations().forEach((x) => x.cancel());
     lbCap.getAnimations().forEach((x) => x.cancel());
     lbBusy = false;
   }
@@ -686,7 +729,7 @@
   // swipe left / right on touch screens
   let swipeX = null;
   let swiped = false;
-  lightbox?.addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+  lightbox?.addEventListener("pointerdown", (e) => { swipeX = e.target.closest("video, .lightbox-yt") ? null : e.clientX; });
   lightbox?.addEventListener("pointerup", (e) => {
     if (swipeX === null) return;
     const dx = e.clientX - swipeX;
@@ -1611,14 +1654,3 @@
   window.addEventListener("online", () => toast("Back online", "success"));
 })();
 
-/* ---------- 31. YouTube click-to-load (no third-party load until played) ---------- */
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".yt-facade[data-yt]");
-  if (!btn) return;
-  const f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.dataset.yt) + "?autoplay=1&rel=0";
-  f.title = btn.getAttribute("aria-label") || "YouTube video";
-  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-  f.allowFullscreen = true;
-  btn.replaceWith(f);
-});
