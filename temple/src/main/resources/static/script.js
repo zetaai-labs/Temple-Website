@@ -1610,3 +1610,15 @@
   window.addEventListener("offline", () => toast("You are offline. Saved timings and pages are still available.", "info"));
   window.addEventListener("online", () => toast("Back online", "success"));
 })();
+
+/* ---------- 31. YouTube click-to-load (no third-party load until played) ---------- */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".yt-facade[data-yt]");
+  if (!btn) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.dataset.yt) + "?autoplay=1&rel=0";
+  f.title = btn.getAttribute("aria-label") || "YouTube video";
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  f.allowFullscreen = true;
+  btn.replaceWith(f);
+});
