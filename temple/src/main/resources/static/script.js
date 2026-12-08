@@ -14,6 +14,11 @@
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  // English text behind an element even while the page is shown in Odia (i18n.js),
+  // so lookups by ritual / festival name keep working in both languages.
+  const enText = (node) => (node ? (window.templeLang?.en(node) ?? node.textContent) : "");
+  // a string in the language currently shown
+  const inLang = (text) => window.templeLang?.t(text) ?? text;
 
   /* -----------------------------------------------
      Toast (also used by site-api.js)
@@ -415,8 +420,8 @@
 
   function readRituals() {
     return $$(".rituals-table tbody tr").map((tr) => {
-      const label = tr.querySelector(".time-label")?.textContent || "";
-      const name = tr.querySelector("strong")?.textContent || "";
+      const label = enText(tr.querySelector(".time-label"));
+      const name = enText(tr.querySelector("strong"));
       const status = tr.querySelector(".status");
       const access = status?.classList.contains("status-closed") ? "closed"
         : status?.classList.contains("status-restricted") ? "clergy" : "public";
@@ -950,9 +955,9 @@
   }
 
   function openRitual(tr) {
-    const name = tr.querySelector("strong")?.textContent || "Ritual";
-    const label = tr.querySelector(".time-label")?.textContent || "";
-    const access = tr.querySelector(".status")?.textContent || "";
+    const name = enText(tr.querySelector("strong")) || "Ritual";
+    const label = enText(tr.querySelector(".time-label"));
+    const access = enText(tr.querySelector(".status"));
     const info = DATA?.findRitual(name) || {};
     const range = parseRange(label);
     const actions = [];
@@ -987,7 +992,7 @@
       const b = el("button", "ritual-more");
       b.type = "button";
       b.innerHTML = '<iconify-icon icon="lucide:book-open"></iconify-icon> Details';
-      b.setAttribute("aria-label", `Details: ${tr.querySelector("strong")?.textContent || "ritual"}`);
+      b.setAttribute("aria-label", `Details: ${enText(tr.querySelector("strong")) || "ritual"}`);
       cell.appendChild(b);
     });
   }
@@ -1001,7 +1006,7 @@
   // Festival cards get "Read more" when details exist (works for API-rendered cards too)
   function decorateFestivals() {
     $$(".festival-card").forEach((card) => {
-      const name = card.querySelector("h3")?.textContent;
+      const name = enText(card.querySelector("h3"));
       if (card.querySelector(".festival-more") || !DATA?.findFestival(name)) return;
       const b = el("button", "festival-more");
       b.type = "button";
@@ -1012,7 +1017,7 @@
   }
   document.addEventListener("click", (e) => {
     const more = e.target.closest(".festival-more");
-    if (more) return openFestival(more.closest(".festival-card").querySelector("h3")?.textContent);
+    if (more) return openFestival(enText(more.closest(".festival-card").querySelector("h3")));
     const direct = e.target.closest("[data-festival]");
     if (direct) openFestival(direct.dataset.festival);
   });
@@ -1340,11 +1345,13 @@
     const terms = raw.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
     let shown = 0;
     faqItems.forEach((f) => {
-      const hay = `${f.qText} ${f.aText}`.toLowerCase();
+      const qText = inLang(f.qText);
+      const aText = inLang(f.aText);
+      const hay = `${qText} ${aText}`.toLowerCase();
       const ok = (faqCat === "all" || f.cat === faqCat) && terms.every((t) => hay.includes(t));
       f.item.hidden = !ok;
-      f.q.innerHTML = highlight(f.qText, terms);
-      f.answer.innerHTML = highlight(f.aText, terms);
+      f.q.innerHTML = highlight(qText, terms);
+      f.answer.innerHTML = highlight(aText, terms);
       if (ok) shown++;
     });
     if (terms.length && shown <= 3) faqItems.forEach((f) => { if (!f.item.hidden) f.item.open = true; });
@@ -1366,6 +1373,7 @@
     filterFaq();
   }));
   if (faqItems.length) filterFaq();
+  document.addEventListener("temple:lang", () => { if (faqItems.length) filterFaq(); });
 
   // send an unanswered question straight to the enquiry form
   function prefillEnquiry(question) {

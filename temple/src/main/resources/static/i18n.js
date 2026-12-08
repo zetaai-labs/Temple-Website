@@ -84,7 +84,7 @@
     "Maha Shivaratri:": "ମହାଶିବରାତ୍ରି:",
     "The Great Night": "ମହାନ ରାତ୍ରି",
     "Dawn to Dusk": "ସକାଳରୁ ସନ୍ଧ୍ୟା",
-    "8:00 PM onwards": "ରାତି ୮ଟାରୁ",
+    "8:00 PM onwards": "ରାତି 8:00ରୁ",
     "Midnight": "ମଧ୍ୟରାତ୍ରି",
     "Late night · Pre-dawn": "ଗଭୀର ରାତି · ଭୋର ପୂର୍ବରୁ",
     "Harihara Bheta & Abhishekam": "ହରିହର ଭେଟ ଓ ଅଭିଷେକ",
@@ -241,10 +241,10 @@
     "WhatsApp": "ହ୍ୱାଟସଆପ",
     "Chat with the temple office": "ମନ୍ଦିର ଅଫିସ ସହ ଚାଟ କରନ୍ତୁ",
     "Email": "ଇମେଲ",
-    "Reply within 1–2 days": "୧–୨ ଦିନରେ ଉତ୍ତର",
+    "Reply within 1–2 days": "1–2 ଦିନରେ ଉତ୍ତର",
     "Seva Sahayak": "ସେବା ସହାୟକ",
     "Instant answers from the assistant": "ସହାୟକଙ୍କଠାରୁ ତୁରନ୍ତ ଉତ୍ତର",
-    "Available 24 × 7": "୨୪ × ୭ ଉପଲବ୍ଧ",
+    "Available 24 × 7": "24 × 7 ଉପଲବ୍ଧ",
     "All": "ସମସ୍ତ",
     "Visiting": "ଦର୍ଶନ",
     "Facilities": "ସୁବିଧା",
@@ -274,7 +274,7 @@
     "WhatsApp chat": "ହ୍ୱାଟସଆପ ଚାଟ",
     "+91 93372 87145 · tap to start chatting": "+91 93372 87145 · ଚାଟ ଆରମ୍ଭ କରିବାକୁ ଟ୍ୟାପ କରନ୍ତୁ",
     "Support phone": "ସହାୟତା ଫୋନ",
-    "+91 6755 123456 · 6:00 AM – 9:00 PM IST": "+91 6755 123456 · ସକାଳ ୬:୦୦ – ରାତି ୯:୦୦ IST",
+    "+91 6755 123456 · 6:00 AM – 9:00 PM IST": "+91 6755 123456 · ସକାଳ 6:00 – ରାତି 9:00 IST",
     "Copy email address": "ଇମେଲ ଠିକଣା କପି କରନ୍ତୁ",
     "For use in any mail app": "ଯେକୌଣସି ମେଲ ଆପରେ ବ୍ୟବହାର ପାଇଁ",
     "Follow the temple": "ମନ୍ଦିରକୁ ଅନୁସରଣ କରନ୍ତୁ",
@@ -296,93 +296,223 @@
     "Back to top": "ଉପରକୁ ଫେରନ୍ତୁ",
   };
 
-  const ATTRS = ["data-caption", "data-sub", "placeholder"];
+  // Larger translation pack (page text, festival / ritual stories, live messages)
+  // lives in i18n-or.js, loaded just before this file.
+  const PACK = window.ODIA_PACK || {};
+  Object.assign(OR, PACK.map || {});
+  const OR_ATTR = Object.assign({}, OR, PACK.attrs || {});
+  const PATTERNS = (PACK.patterns || []).map((p) => {
+    try { return { re: new RegExp(p.re), or: p.or }; } catch (e) { return null; }
+  }).filter(Boolean);
+
+  const ATTRS = ["aria-label", "title", "placeholder", "alt", "data-caption", "data-sub"];
+  const SKIP = "script, style, [lang='sa'], [data-no-i18n], .lang-menu";
   const norm = (v) => v.replace(/\s+/g, " ").trim();
-  const has = (k) => Object.prototype.hasOwnProperty.call(OR, k);
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+  // English -> Odia for one string; null when we have no translation
+  function lookup(text, dict = OR) {
+    const k = norm(text);
+    if (!k) return null;
+    if (own(dict, k)) return dict[k];
+    for (const p of PATTERNS) {
+      const m = k.match(p.re);
+      if (m) {
+        return p.or.replace(/\{(\d+)\}/g, (_, i) => {
+          const g = m[+i] ?? "";
+          return own(dict, norm(g)) ? dict[norm(g)] : g;
+        });
+      }
+    }
+    return null;
+  }
 
   // what we changed, so English can be restored exactly
   const textEdits = new Map(); // text node -> { en, or }
-  const attrEdits = [];        // [element, attribute, english, odia]
+  const attrEdits = new Map(); // element -> { attr: { en, or } }
+  let current = "en";
+  let applying = false;
 
+  function translateText(n) {
+    const p = n.parentElement;
+    if (!p || p.closest(SKIP)) return;
+    const v = n.nodeValue;
+    const t = lookup(v);
+    if (t === null) return;
+    const lead = v.match(/^\s*/)[0];
+    const tail = v.match(/\s*$/)[0];
+    const or = t ? lead + t + tail : (lead || tail ? " " : "");
+    if (or === v) return;
+    n.nodeValue = or;
+    textEdits.set(n, { en: v, or });
+  }
+
+  function translateAttrs(elm) {
+    if (elm.closest(SKIP)) return;
+    ATTRS.forEach((a) => {
+      const v = elm.getAttribute(a);
+      if (!v) return;
+      const t = lookup(v, OR_ATTR);
+      if (!t || t === v) return;
+      elm.setAttribute(a, t);
+      const rec = attrEdits.get(elm) || {};
+      rec[a] = { en: v, or: t };
+      attrEdits.set(elm, rec);
+    });
+  }
+
+  function translateTree(root) {
+    if (root.nodeType === 3) { translateText(root); return; }
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) translateText(n);
+    if (root.matches(ATTRS.map((a) => `[${a}]`).join(","))) translateAttrs(root);
+    root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")).forEach(translateAttrs);
+  }
+
+  // keep translating text that scripts add later (pop-ups, live status, chat, toasts)
+  const observer = new MutationObserver((records) => {
+    if (applying) return;
+    applying = true;
+    for (const r of records) {
+      if (r.type === "characterData") translateText(r.target);
+      else if (r.type === "attributes") translateAttrs(r.target);
+      else r.addedNodes.forEach(translateTree);
+    }
+    applying = false;
+  });
+  const watch = () => observer.observe(document.body, {
+    subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS,
+  });
+
+  let enTitle = document.title;
   function toOdia() {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(n) {
-        const p = n.parentElement;
-        if (!p || p.closest("script, style, [lang='sa'], [data-no-i18n]")) return NodeFilter.FILTER_REJECT;
-        return has(norm(n.nodeValue)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
-      },
-    });
-    const nodes = [];
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
-    nodes.forEach((n) => {
-      const en = n.nodeValue;
-      const lead = en.match(/^\s*/)[0];
-      const tail = en.match(/\s*$/)[0];
-      const t = OR[norm(en)];
-      const or = t ? lead + t + tail : (lead || tail ? " " : "");
-      n.nodeValue = or;
-      textEdits.set(n, { en, or });
-    });
-    document.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")).forEach((el) => {
-      ATTRS.forEach((a) => {
-        const en = el.getAttribute(a);
-        if (en && has(norm(en)) && OR[norm(en)]) {
-          el.setAttribute(a, OR[norm(en)]);
-          attrEdits.push([el, a, en, OR[norm(en)]]);
-        }
-      });
-    });
+    applying = true;
+    translateTree(document.body);
+    enTitle = document.title;
+    const tt = lookup(document.title);
+    if (tt) document.title = tt;
+    applying = false;
+    watch();
   }
 
   function toEnglish() {
-    // restore only what other scripts have not changed since (live status, slides…)
-    textEdits.forEach(({ en, or }, n) => { if (n.nodeValue === or) n.nodeValue = en; });
+    observer.disconnect();
+    applying = true;
+    // restore only what other scripts have not changed since
+    textEdits.forEach(({ en, or }, n) => { if (n.isConnected && n.nodeValue === or) n.nodeValue = en; });
     textEdits.clear();
-    attrEdits.forEach(([el, a, en, or]) => { if (el.getAttribute(a) === or) el.setAttribute(a, en); });
-    attrEdits.length = 0;
-    // text set by scripts from translated attributes (hero caption, lightbox caption)
-    const back = new Map(Object.entries(OR).filter(([, v]) => v).map(([k, v]) => [v, k]));
-    ["#heroCaption", "#heroSub", "#lightboxCaption"].forEach((sel) => {
-      const el = document.querySelector(sel);
-      if (el && back.has(el.textContent.trim())) el.textContent = back.get(el.textContent.trim());
+    attrEdits.forEach((rec, elm) => {
+      Object.entries(rec).forEach(([a, { en, or }]) => { if (elm.getAttribute(a) === or) elm.setAttribute(a, en); });
     });
+    attrEdits.clear();
+    document.title = enTitle;
+    applying = false;
   }
 
-  let current = "en";
+  // English text of an element, even while it is shown in Odia
+  function en(elm) {
+    if (!elm) return "";
+    if (current !== "or") return elm.textContent;
+    let out = "";
+    const w = document.createTreeWalker(elm, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const rec = textEdits.get(n);
+      out += rec && n.nodeValue === rec.or ? rec.en : n.nodeValue;
+    }
+    return out;
+  }
+  // a string in the language currently shown
+  function t(text) {
+    if (current !== "or" || !text) return text;
+    const r = lookup(text);
+    return r === null || r === "" ? text : r;
+  }
+
+  const LANGS = { en: "English", or: "ଓଡ଼ିଆ" };
   function setLang(lang, save = true) {
     lang = lang === "or" ? "or" : "en";
-    if (lang === current) return;
-    current = lang;
-    if (lang === "or") toOdia(); else toEnglish();
-    // hero caption follows the (now translated) slide attributes
-    const active = document.querySelector(".hero-slide.is-active");
-    const cap = document.querySelector("#heroCaption");
-    const sub = document.querySelector("#heroSub");
-    if (active && cap) cap.textContent = active.dataset.caption || cap.textContent;
-    if (active && sub) sub.textContent = active.dataset.sub || sub.textContent;
-
-    document.documentElement.lang = lang === "or" ? "or" : "en";
-    document.documentElement.dataset.lang = lang;
-    const btn = document.querySelector("#langToggle");
-    if (btn) {
-      btn.querySelector(".lang-label").textContent = lang === "or" ? "English" : "ଓଡ଼ିଆ";
-      btn.setAttribute("aria-label", lang === "or" ? "Switch to English" : "ଓଡ଼ିଆରେ ଦେଖନ୍ତୁ (Switch to Odia)");
-      btn.setAttribute("aria-pressed", String(lang === "or"));
+    if (lang !== current) {
+      current = lang;
+      if (lang === "or") toOdia(); else toEnglish();
+      // hero caption follows the (translated) slide attributes
+      const active = document.querySelector(".hero-slide.is-active");
+      const cap = document.querySelector("#heroCaption");
+      const sub = document.querySelector("#heroSub");
+      if (active && cap) cap.textContent = active.dataset.caption || cap.textContent;
+      if (active && sub) sub.textContent = active.dataset.sub || sub.textContent;
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      document.dispatchEvent(new CustomEvent("temple:lang", { detail: { lang } }));
+      window.dispatchEvent(new Event("resize")); // nav underline, carousel sizes
     }
+    syncMenu();
     if (save) { try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* private mode */ } }
-    // nav underline and carousel measure text widths
-    window.dispatchEvent(new Event("resize"));
+  }
+
+  /* ---------- language dropdown ---------- */
+  const wrap = () => document.querySelector("#langSwitch");
+  function syncMenu() {
+    const w = wrap();
+    if (!w) return;
+    w.querySelector(".lang-current").textContent = LANGS[current];
+    w.querySelectorAll("[data-lang]").forEach((o) => {
+      const on = o.dataset.lang === current;
+      o.setAttribute("aria-checked", String(on));
+      o.tabIndex = on ? 0 : -1;
+    });
+  }
+  function openMenu(focus) {
+    const w = wrap();
+    const btn = w.querySelector(".lang-button");
+    const menu = w.querySelector(".lang-menu");
+    menu.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    w.classList.add("is-open");
+    if (focus) (menu.querySelector('[aria-checked="true"]') || menu.querySelector("[data-lang]")).focus();
+  }
+  function closeMenu(returnFocus) {
+    const w = wrap();
+    if (!w || w.querySelector(".lang-menu").hidden) return;
+    w.querySelector(".lang-menu").hidden = true;
+    w.querySelector(".lang-button").setAttribute("aria-expanded", "false");
+    w.classList.remove("is-open");
+    if (returnFocus) w.querySelector(".lang-button").focus();
   }
 
   function init() {
-    const btn = document.querySelector("#langToggle");
-    btn?.addEventListener("click", () => setLang(current === "or" ? "en" : "or"));
+    const w = wrap();
+    if (w) {
+      const btn = w.querySelector(".lang-button");
+      const menu = w.querySelector(".lang-menu");
+      btn.addEventListener("click", () => (menu.hidden ? openMenu(false) : closeMenu(false)));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); openMenu(true); }
+      });
+      menu.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-lang]");
+        if (!o) return;
+        setLang(o.dataset.lang);
+        closeMenu(true);
+      });
+      menu.addEventListener("keydown", (e) => {
+        const items = [...menu.querySelectorAll("[data-lang]")];
+        const i = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        } else if (e.key === "Escape") { closeMenu(true); }
+        else if (e.key === "Tab") { closeMenu(false); }
+      });
+      document.addEventListener("click", (e) => { if (!w.contains(e.target)) closeMenu(false); });
+    }
     let saved = "en";
     try { saved = localStorage.getItem(STORE_KEY) || "en"; } catch (e) { /* ignore */ }
-    if (saved === "or") setLang("or", false);
+    if (saved === "or") setLang("or", false); else syncMenu();
+    document.documentElement.classList.remove("i18n-pending");
   }
 
-  window.templeLang = { set: setLang, get: () => current };
+  window.templeLang = { set: setLang, get: () => current, en, t };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -45,6 +45,13 @@
         if (a.contrast) d.setAttribute("data-contrast", "high");
         if (a.motion) d.setAttribute("data-motion", "reduce");
         if (a.links) d.setAttribute("data-links", "underline");
+        // Odia chosen last time: hide the page until it is translated (no flash of English)
+        if (localStorage.getItem("dhabaleswara-lang") === "or") {
+          d.setAttribute("lang", "or");
+          d.setAttribute("data-lang", "or");
+          d.classList.add("i18n-pending");
+          setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+        }
       } catch (e) {}
     })();
   </script>
@@ -65,6 +72,7 @@
   <script src="data.js" defer></script>
   <script src="site-api.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="i18n-or.js" defer></script>
   <script src="i18n.js" defer></script>
   <script type="module" src="hero3d.js"></script>
 </head>
@@ -109,9 +117,17 @@
       </nav>
 
       <div class="header-actions">
-        <button id="langToggle" class="lang-toggle" type="button" aria-pressed="false" aria-label="ଓଡ଼ିଆରେ ଦେଖନ୍ତୁ (Switch to Odia)">
-          <iconify-icon icon="lucide:languages" aria-hidden="true"></iconify-icon><span class="lang-label">ଓଡ଼ିଆ</span>
-        </button>
+        <div class="lang-switch" id="langSwitch">
+          <button type="button" class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Language / ଭାଷା">
+            <iconify-icon icon="lucide:globe" aria-hidden="true"></iconify-icon>
+            <span class="lang-current">English</span>
+            <iconify-icon class="lang-caret" icon="lucide:chevron-down" aria-hidden="true"></iconify-icon>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu" aria-label="Language / ଭାଷା" hidden>
+            <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="true"><span class="lang-name">English</span><small>English</small><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon></button>
+            <button type="button" role="menuitemradio" data-lang="or" lang="or" aria-checked="false"><span class="lang-name">ଓଡ଼ିଆ</span><small>Odia</small><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon></button>
+          </div>
+        </div>
         <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to light theme">
           <iconify-icon id="themeIcon" icon="lucide:sun"></iconify-icon>
         </button>
